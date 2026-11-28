@@ -780,6 +780,17 @@ function fadeIn() {
   }
 }
 
+function floatTop(){
+let floatTopCollection = document.querySelectorAll('[float-top]');
+  for (let i=0;i<floatTopCollection.length;i++) {
+	let floatSpeed = +floatTopCollection[i].getAttribute('float-top');
+	  let endPoint = +floatTopCollection[i].getAttribute('float-end');
+    if(parseInt(floatTopCollection[i].style.top)>endPoint){
+  		floatTopCollection[i].style.top = parseInt(floatTopCollection[i].style.top)-floatSpeed+'px';
+      }
+  }
+}
+
 function objectTimersChange(){
 
     currentRoom.frameNumber++;
@@ -1067,7 +1078,7 @@ if(currentRoom.hero.weapon.durability){
   } else if(singleEn.direction=='toLeft'){
     hitEffect.style.left = singleEn.left+'px';
   }
-  hitEffect.setAttribute('fade-out',0.01);
+  hitEffect.setAttribute('fade-out',0.1);
   domRoomWrapper.append(hitEffect);
   document.querySelector('[enemy-id="'+singleEn.id+'"]').setAttribute('en-hitted',true);
   document.querySelector('[enemy-id="'+singleEn.id+'"]').style.opacity = 0.2;
@@ -1341,7 +1352,10 @@ function roomFinished(){
 	crelSuccessWrapp.className= 'room-finished-wrap';
 	crelSuccessWrapp.id= 'room-finished-wrap';
 	crelSuccessWrapp.style.opacity= 0;
-	crelSuccessWrapp.setAttribute('fade-in',0.1);
+	crelSuccessWrapp.style.top= '600px';
+	crelSuccessWrapp.setAttribute('fade-in',0.05);
+	crelSuccessWrapp.setAttribute('float-top',1);
+	crelSuccessWrapp.setAttribute('float-end',200);
 	crelSuccessWrapp.innerHTML = `
 	<div class="success-title">Stage cleared!</div>
 	<div class="success-points">Room points`+currentRoom.levelPoints+`</div>
