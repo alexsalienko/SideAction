@@ -800,6 +800,7 @@ function objectTimersChange(){
   }
 fadeOut();
 fadeIn();
+floatTop();
 //Fade Out
  /* let fadeOutCollection = document.querySelectorAll('[fade-out]');
   for (let i=0;i<fadeOutCollection.length;i++) {
