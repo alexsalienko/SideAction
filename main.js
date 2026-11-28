@@ -765,8 +765,17 @@ function fadeOut() {
    let fadeSpeed = +fadeOutCollection[i].getAttribute('fade-out');
     if(+fadeOutCollection[i].style.opacity>0){
   		fadeOutCollection[i].style.opacity = +fadeOutCollection[i].style.opacity-fadeSpeed;
-      } else if(+fadeOutCollection[i].style.opacity<0.1){
+      } else if(+fadeOutCollection[i].style.opacity==0 || +fadeOutCollection[i].style.opacity<0){
       fadeOutCollection[i].remove();
+      }
+  }
+}
+function fadeIn() {
+  let fadeInCollection = document.querySelectorAll('[fade-in]');
+  for (let i=0;i<fadeInCollection.length;i++) {
+   let fadeSpeed = +fadeInCollection[i].getAttribute('fade-in');
+    if(+fadeInCollection[i].style.opacity<1){
+  		fadeInCollection[i].style.opacity = +fadeInCollection[i].style.opacity+fadeSpeed;
       }
   }
 }
@@ -779,6 +788,7 @@ function objectTimersChange(){
     currentRoom.hero.singleShotDelay--;
   }
 fadeOut();
+fadeIn();
 //Fade Out
  /* let fadeOutCollection = document.querySelectorAll('[fade-out]');
   for (let i=0;i<fadeOutCollection.length;i++) {
@@ -1330,9 +1340,8 @@ function roomFinished(){
 	let crelSuccessWrapp = document.createElement('div');
 	crelSuccessWrapp.className= 'room-finished-wrap';
 	crelSuccessWrapp.id= 'room-finished-wrap';
-	crelSuccessWrapp.setAttribute('data-opacity',0);
-	crelSuccessWrapp.setAttribute('data-opacity-speed',1);
-	crelSuccessWrapp.setAttribute('data-opacity-step',0.1);
+	crelSuccessWrapp.style.opacity= 0;
+	crelSuccessWrapp.setAttribute('fade-in',0.1);
 	crelSuccessWrapp.innerHTML = `
 	<div class="success-title">Stage cleared!</div>
 	<div class="success-points">Room points`+currentRoom.levelPoints+`</div>
