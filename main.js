@@ -1057,7 +1057,7 @@ if(currentRoom.hero.weapon.durability){
   } else if(singleEn.direction=='toLeft'){
     hitEffect.style.left = singleEn.left+'px';
   }
-  hitEffect.setAttribute('fade-out',30);
+  hitEffect.setAttribute('fade-out',0.1);
   domRoomWrapper.append(hitEffect);
   document.querySelector('[enemy-id="'+singleEn.id+'"]').setAttribute('en-hitted',true);
   document.querySelector('[enemy-id="'+singleEn.id+'"]').style.opacity = 0.2;
@@ -1253,7 +1253,7 @@ function dropsCollision(){
             i--;
             let pickUpEffect = document.createElement('div');
             pickUpEffect.className = 'pick-up-layer';
-            pickUpEffect.setAttribute('fade-out',30);
+            pickUpEffect.setAttribute('fade-out',1);
             pickUpEffect.style.opacity = 1;
             domRoomWrapper.append(pickUpEffect);
             checkIfStageCleared();
@@ -1266,7 +1266,7 @@ function dropsCollision(){
             i--;
             let pickUpEffect = document.createElement('div');
             pickUpEffect.className = 'pick-up-layer';
-            pickUpEffect.setAttribute('fade-out',30);
+            pickUpEffect.setAttribute('fade-out',1);
             pickUpEffect.style.opacity = 1;
             domRoomWrapper.append(pickUpEffect);
             checkIfStageCleared();
