@@ -812,6 +812,7 @@ function objectTimersChange(){
 fadeOut();
 fadeIn();
 floatTop();
+floatDown();
 //Fade Out
  /* let fadeOutCollection = document.querySelectorAll('[fade-out]');
   for (let i=0;i<fadeOutCollection.length;i++) {
