@@ -791,6 +791,17 @@ let floatTopCollection = document.querySelectorAll('[float-top]');
   }
 }
 
+function floatDown(){
+let floatDownCollection = document.querySelectorAll('[float-down]');
+  for (let i=0;i<floatDownCollection.length;i++) {
+	let floatSpeed = +floatDownCollection[i].getAttribute('float-down');
+	  let endPoint = +floatDownCollection[i].getAttribute('float-end');
+    if(parseInt(floatDownCollection[i].style.top)<endPoint){
+  		floatDownCollection[i].style.top = parseInt(floatDownCollection[i].style.top)+floatSpeed+'px';
+      }
+  }
+}
+
 function objectTimersChange(){
 
     currentRoom.frameNumber++;
@@ -1353,10 +1364,10 @@ function roomFinished(){
 	crelSuccessWrapp.className= 'room-finished-wrap';
 	crelSuccessWrapp.id= 'room-finished-wrap';
 	crelSuccessWrapp.style.opacity= 0;
-	crelSuccessWrapp.style.top= '600px';
+	crelSuccessWrapp.style.top= '100px';
 	crelSuccessWrapp.setAttribute('fade-in',0.05);
-	crelSuccessWrapp.setAttribute('float-top',1);
-	crelSuccessWrapp.setAttribute('float-end',200);
+	crelSuccessWrapp.setAttribute('float-down',5);
+	crelSuccessWrapp.setAttribute('float-end',700);
 	crelSuccessWrapp.innerHTML = `
 	<div class="success-title">Stage cleared!</div>
 	<div class="success-points">Room points`+currentRoom.levelPoints+`</div>
