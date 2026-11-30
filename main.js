@@ -1473,7 +1473,7 @@ function keyup(e) {
 
   
 function heroWalking(){
-if(currentRoom.hero && domHero!=null){
+if(currentRoom.hero && domHero){
   //changing direction
   if(currentRoom.hero.walkRightPushed && currentRoom.hero.direction != 'toRight'){
         currentRoom.hero.direction = 'toRight';
