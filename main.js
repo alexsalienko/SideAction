@@ -1473,6 +1473,7 @@ function keyup(e) {
 
   
 function heroWalking(){
+if(currentRoom.hero){
   //changing direction
   if(currentRoom.hero.walkRightPushed && currentRoom.hero.direction != 'toRight'){
         currentRoom.hero.direction = 'toRight';
@@ -1539,6 +1540,7 @@ function heroWalking(){
   if(!currentRoom.hero.crouchPushed && +domHero.style.height != currentRoom.outerBoxHeight){
     domHero.style.height = currentRoom.hero.outerBoxHeight+'px';
   }
+}
 }
 
 function renderDamageLayer(){
