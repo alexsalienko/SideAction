@@ -1107,6 +1107,7 @@ if(currentRoom.hero.weapon.durability){
     currentRoom.enemsKilled++;
     document.getElementById('current-ens-killed').innerHTML=currentRoom.enemsKilled;
     //enemy-drop-start
+	if(singleEn.drop){
     let currentDropObj = Object.assign({}, singleEn.drop);
     currentDropObj.id=currentRoom.currentDropId;
     currentDropObj.left = singleEn.left+(singleEn.outerBoxWidth/2)-(singleEn.drop.width/2);
@@ -1144,6 +1145,7 @@ if(currentRoom.hero.weapon.durability){
     domRoomWrapper.append(crelDropItem);
     currentRoom.currentDropId++;
 	checkAndUnlockPoints();
+	} //end if
     //drop-end
     let crelDeadAnim = document.createElement('div');
     crelDeadAnim.className = 'death-animation-wrapper';
