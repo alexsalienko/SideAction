@@ -982,6 +982,7 @@ if(allFaded){
 }// timers ends
 
 function moveProjectiles() {
+if(currentRoom.projectiles){
   if(currentRoom.projectiles.length){
     for(let i=0;i<currentRoom.projectiles.length;i++){
       if(currentRoom.projectiles[i].justCreated){
@@ -1011,6 +1012,7 @@ function moveProjectiles() {
         }  
     }
     }
+}
 }
 }
 
