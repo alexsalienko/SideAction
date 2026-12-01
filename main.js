@@ -328,7 +328,7 @@ dropsSource = {
    diamond:{
     type:'jewerly',
     name:'D',
-    points:100,
+    points:250,
     color:'brown',
     width:60,
     height:40,
@@ -336,18 +336,26 @@ dropsSource = {
    necklace:{
     type:'jewerly',
     name:'N',
-    points:50,
+    points:200,
     color:'yellow',
     width:60,
     height:40,
    },
-   jewerly:{
+   brilliant:{
     type:'jewerly',
-    name:'J',
+    name:'B',
     points:25,
     color:'white',
     width:60,
     height:40,
+   },
+   coin:{
+    type:'jewerly',
+    name:'C',
+    points:15,
+    color:'yellow',
+    width:30,
+    height:30,
    }
 }
 
