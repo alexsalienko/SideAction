@@ -364,7 +364,7 @@ gameState = {
 let gameLevels = [
 	{
 	name:'forest',
-	dropsRandMass: ['healt','jewerly','diamond','necklace','rifle','knife'],
+	dropsRandMass: ['healt','jewerly','diamond','necklace','rifle'],
   enemsRandMass: ['small','small-2','medium','medium-2','big','big-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],
 	},
@@ -1371,8 +1371,8 @@ function roomFinished(){
 	crelSuccessWrapp.style.opacity= 0;
 	crelSuccessWrapp.style.top= '100px';
 	crelSuccessWrapp.setAttribute('fade-in',0.05);
-	crelSuccessWrapp.setAttribute('float-down',5);
-	crelSuccessWrapp.setAttribute('float-end',700);
+	//crelSuccessWrapp.setAttribute('float-down',5);
+	//crelSuccessWrapp.setAttribute('float-end',700);
 	crelSuccessWrapp.innerHTML = `
 	<div class="success-title">Stage cleared!</div>
 	<div class="success-points">Room points`+currentRoom.levelPoints+`</div>
@@ -1782,7 +1782,7 @@ function buildMapPoints(){
             ensTypes.push(cuttedType);
           ensRandCopyMass.splice(oneEnemyTypeIndex,1);
         }
-        console.log('ensTypes: ',ensTypes);
+        //console.log('ensTypes: ',ensTypes);
         //define weapons set
         let weaponsTypesCount = getRandomIntInclusive(1,3);
         let weaponsTypes = [];
@@ -1814,8 +1814,8 @@ function buildMapPoints(){
 		}
           enemsObjects.push(singleEnObj);
         }
-          //console.log('enemsObjects',enemsObjects);
-          //console.log('----------------------------------------');
+          console.log('enemsObjects',enemsObjects);
+          console.log('----------------------------------------');
 let SinglePointObj = {
             step:mapStep,
           unlocked:false,
