@@ -840,7 +840,7 @@ rollMelee();
 }
   }
   //enemPushing
-if(currentRoom.enems.length) {
+if(currentRoom.enems) {
  for(let b=0;b<currentRoom.enems.length;b++){
       let singleEn = currentRoom.enems[b];
       if(singleEn.pushed>0){
