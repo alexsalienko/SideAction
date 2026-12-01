@@ -1796,6 +1796,8 @@ function buildMapPoints(){
         //console.log('weaponsTypes: ',weaponsTypes); 
           
         //create enems objects
+		let ensDivider = Math.floor(enemsCount/2);
+		console.log('ensDivider',ensDivider);
         enemsObjects = [];
         for(let i=0;i<enemsCount;i++){
           let enType;
@@ -1804,10 +1806,10 @@ function buildMapPoints(){
           } else {
              enType = ensTypes[getRandomIntInclusive(0,ensTypesCount-1)];
           }
-          
+          singleEnObj = Object.assign({}, enemsSource[enType]);
+			
           let randDropMassNumber = getRandomIntInclusive(0, gameLevels[gameState.currentLevel].dropsRandMass.length-1);
           let randDropName = gameLevels[gameState.currentLevel].dropsRandMass[randDropMassNumber];
-          singleEnObj = Object.assign({}, enemsSource[enType]);
           singleEnObj.drop = Object.assign({}, dropsSource[randDropName]);
 
           enemsObjects.push(singleEnObj);
