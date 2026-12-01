@@ -327,7 +327,7 @@ dropsSource = {
   },
    diamond:{
     type:'jewerly',
-    name:'Diamond',
+    name:'D',
     points:250,
     color:'blue',
     width:60,
@@ -335,9 +335,9 @@ dropsSource = {
    },
    necklace:{
     type:'jewerly',
-    name:'Necklace',
+    name:'J',
     points:200,
-    color:'brown',
+    color:'violet',
     width:50,
     height:50,
    },
@@ -1136,6 +1136,7 @@ if(currentRoom.hero.weapon.durability){
     crelDropItem.setAttribute('data-direction','down');
     crelDropItem.style.opacity=1;
     crelDropItem.style.position='absolute';
+	crelDropItem.style.box-shadow='inset 0 0 5px '+singleEn.drop.color;
     crelDropItem.style.width = singleEn.drop.width+'px';
     crelDropItem.style.height = singleEn.drop.height+'px';
     crelDropItem.style.bottom=gameSettings.floorBottom+singleEn.outerBoxHeight-singleEn.drop.height+'px';
