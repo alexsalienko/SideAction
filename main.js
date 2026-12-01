@@ -1807,11 +1807,11 @@ function buildMapPoints(){
              enType = ensTypes[getRandomIntInclusive(0,ensTypesCount-1)];
           }
           singleEnObj = Object.assign({}, enemsSource[enType]);
-			
+		if(i<ensDivider){
           let randDropMassNumber = getRandomIntInclusive(0, gameLevels[gameState.currentLevel].dropsRandMass.length-1);
           let randDropName = gameLevels[gameState.currentLevel].dropsRandMass[randDropMassNumber];
           singleEnObj.drop = Object.assign({}, dropsSource[randDropName]);
-
+		}
           enemsObjects.push(singleEnObj);
         }
           //console.log('enemsObjects',enemsObjects);
