@@ -1835,7 +1835,7 @@ weaponsTypesCount = 3;
 		if(i<ensDivider){
 		if(weaponGapCounter==weaponContainsEnemGap){
 weaponGapCounter = 0;
-			singleEnObj.drop = Object.assign({},weaponsSource['gun']);
+			singleEnObj.drop = Object.assign({},dropsSource['gun']);
 		} else {
 		//insert drop or weapon
           let randDropMassNumber = getRandomIntInclusive(0, gameLevels[gameState.currentLevel].dropsRandMass.length-1);
