@@ -1773,6 +1773,7 @@ function buildMapPoints(){
         for(let c=0;c<section.rows;c++){
         //один поинт начало
         let enemsCount = getRandomIntInclusive(gameSettings.roomEnMin,gameSettings.roomEnMax);
+		let ensDivider = Math.floor(enemsCount/2);
         //define enems set
         let ensTypesCount = getRandomIntInclusive(1,3);
         let ensTypes = [];
@@ -1786,7 +1787,7 @@ function buildMapPoints(){
         //console.log('ensTypes: ',ensTypes);
         //define weapons set
 		let weaponContainsEnemGap = 6;
-		let weaponTypeSpace =  Math.floor(enemsCount/weaponContainsEnemGap);
+		let weaponTypeSpace =  Math.floor(ensDivider/weaponContainsEnemGap);
 		let weaponTypeMax;
 		let weaponsTypesCount;
 		if(weaponTypeSpace==1){
@@ -1810,7 +1811,7 @@ weaponsTypesCount = 3;
         //console.log('weaponsTypes: ',weaponsTypes); 
           
         //create enems objects
-		let ensDivider = Math.floor(enemsCount/2);
+		
 		console.log('ensDivider',ensDivider);
         enemsObjects = [];
         for(let i=0;i<enemsCount;i++){
