@@ -1136,7 +1136,7 @@ if(currentRoom.hero.weapon.durability){
     crelDropItem.setAttribute('data-direction','down');
     crelDropItem.style.opacity=1;
     crelDropItem.style.position='absolute';
-	crelDropItem.style.boxShadow='inset 0 0 5px '+singleEn.drop.color;
+	crelDropItem.style.boxShadow='inset 0 0 15px '+singleEn.drop.color;
     crelDropItem.style.width = singleEn.drop.width+'px';
     crelDropItem.style.height = singleEn.drop.height+'px';
     crelDropItem.style.bottom=gameSettings.floorBottom+singleEn.outerBoxHeight-singleEn.drop.height+'px';
