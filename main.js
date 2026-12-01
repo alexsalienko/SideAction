@@ -24,8 +24,8 @@ gameSettings = {
   <div style="opacity:0.9;left:5px;top:10px;" data-speed="3" class="blood-box"></div>
   `,
   maxEnemsOnSide:4,
-  roomEnMin:8,
-  roomEnMax:16,
+  roomEnMin:10,
+  roomEnMax:10,
   waveEnemsMin:4,
   waveEnemsMax:8,
   dropsVanishTime:150,
@@ -366,7 +366,7 @@ let gameLevels = [
 	name:'forest',
 	dropsRandMass: ['healt','jewerly','diamond','necklace','rifle'],
   enemsRandMass: ['small','small-2','medium','medium-2','big','big-2'],
-  weaponsRandMass:['machineGun'] //['gun','machineGun','rifle','knife','machete','axe'],
+  weaponsRandMass:['machineGun','machineGun','machineGun'] //['gun','machineGun','rifle','knife','machete','axe'],
 	},
 ]
 
