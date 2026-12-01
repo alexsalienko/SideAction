@@ -1149,7 +1149,6 @@ if(currentRoom.hero.weapon.durability){
 	checkAndUnlockPoints();
     let crelDeadAnim = document.createElement('div');
     crelDeadAnim.className = 'death-animation-wrapper';
-    crelDeadAnim.style.border = '1px solid red';
     crelDeadAnim.style.position = 'absolute';
     crelDeadAnim.style.width = '80px';
     crelDeadAnim.style.height = '10px';
@@ -1371,7 +1370,7 @@ function roomFinished(){
 	crelSuccessWrapp.className= 'room-finished-wrap';
 	crelSuccessWrapp.id= 'room-finished-wrap';
 	crelSuccessWrapp.style.opacity= 0;
-	crelSuccessWrapp.style.top= '100px';
+	//crelSuccessWrapp.style.top= '100px';
 	crelSuccessWrapp.setAttribute('fade-in',0.05);
 	//crelSuccessWrapp.setAttribute('float-down',5);
 	//crelSuccessWrapp.setAttribute('float-end',700);
