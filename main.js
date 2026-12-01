@@ -364,7 +364,7 @@ gameState = {
 let gameLevels = [
 	{
 	name:'forest',
-	dropsRandMass: ['healt','jewerly','diamond','necklace','rifle'],
+	dropsRandMass: ['healt','jewerly','diamond','necklace'],
   enemsRandMass: ['small','small-2','medium','medium-2','big','big-2'],
   weaponsRandMass:['machineGun','machineGun','machineGun'] //['gun','machineGun','rifle','knife','machete','axe'],
 	},
@@ -1785,7 +1785,16 @@ function buildMapPoints(){
         }
         //console.log('ensTypes: ',ensTypes);
         //define weapons set
-        let weaponsTypesCount = getRandomIntInclusive(1,3);
+		let weaponContainsEnemGap = 6;
+		let weaponTypeSpace =  Math.floor(enemsCount/weaponContainsEnemGap);
+		if(weaponTypeSpace==1){
+weaponTypeMax = 1;
+		} else if(weaponTypeSpace==2) {
+weaponTypeMax = 2;
+		} else if (weaponTypeSpace>2) {
+weaponTypeMax = 3;
+		}
+        let weaponsTypesCount = getRandomIntInclusive(1,weaponTypeMax);
         let weaponsTypes = [];
         let weaponsRandCopyMass = gameLevels[gameState.currentLevel].weaponsRandMass.slice();
         for(let i=0;i<weaponsTypesCount;i++){
@@ -1809,6 +1818,7 @@ function buildMapPoints(){
           }
           singleEnObj = Object.assign({}, enemsSource[enType]);
 		if(i<ensDivider){
+		//insert drop or weapon
           let randDropMassNumber = getRandomIntInclusive(0, gameLevels[gameState.currentLevel].dropsRandMass.length-1);
           let randDropName = gameLevels[gameState.currentLevel].dropsRandMass[randDropMassNumber];
           singleEnObj.drop = Object.assign({}, dropsSource[randDropName]);
