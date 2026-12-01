@@ -24,8 +24,8 @@ gameSettings = {
   <div style="opacity:0.9;left:5px;top:10px;" data-speed="3" class="blood-box"></div>
   `,
   maxEnemsOnSide:4,
-  roomEnMin:10,
-  roomEnMax:10,
+  roomEnMin:8,
+  roomEnMax:8,
   waveEnemsMin:4,
   waveEnemsMax:8,
   dropsVanishTime:150,
@@ -1144,9 +1144,9 @@ if(currentRoom.hero.weapon.durability){
     }
     domRoomWrapper.append(crelDropItem);
     currentRoom.currentDropId++;
-	checkAndUnlockPoints();
 	} //end if
     //drop-end
+	checkAndUnlockPoints();
     let crelDeadAnim = document.createElement('div');
     crelDeadAnim.className = 'death-animation-wrapper';
     crelDeadAnim.style.border = '1px solid red';
