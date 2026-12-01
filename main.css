@@ -557,3 +557,15 @@ color:green;
 font-weight:700;
 color:violet;    
 }
+.drop-item{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:100px;
+}
+.drop-item.health{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:0;
+}
