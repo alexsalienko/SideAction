@@ -1787,6 +1787,7 @@ function buildMapPoints(){
         //define weapons set
 		let weaponContainsEnemGap = 6;
 		let weaponTypeSpace =  Math.floor(enemsCount/weaponContainsEnemGap);
+		let weaponTypeMax;
 		if(weaponTypeSpace==1){
 weaponTypeMax = 1;
 		} else if(weaponTypeSpace==2) {
@@ -1794,7 +1795,9 @@ weaponTypeMax = 2;
 		} else if (weaponTypeSpace>2) {
 weaponTypeMax = 3;
 		}
+		console.log('weaponTypeMax'+weaponTypeMax);
         let weaponsTypesCount = getRandomIntInclusive(1,weaponTypeMax);
+		console.log('weaponsTypesCount'+weaponsTypesCount);
         let weaponsTypes = [];
         let weaponsRandCopyMass = gameLevels[gameState.currentLevel].weaponsRandMass.slice();
         for(let i=0;i<weaponsTypesCount;i++){
