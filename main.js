@@ -944,6 +944,7 @@ if(allFaded){
    }
 
   //blinking and vanish
+	if(currentRoom.drops){
   for (let i=0;i<currentRoom.drops.length;i++) {
       let singleDrop = currentRoom.drops[i];
       let singleDomDrop = document.querySelector('.drop-item[data-id="'+singleDrop.id+'"]');
@@ -977,7 +978,7 @@ if(allFaded){
       }
     }
   }
-  
+}
 }// timers ends
 
 function moveProjectiles() {
