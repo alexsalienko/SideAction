@@ -25,7 +25,7 @@ gameSettings = {
   `,
   maxEnemsOnSide:4,
   roomEnMin:17,
-  roomEnMax:18,
+  roomEnMax:36,
   waveEnemsMin:4,
   waveEnemsMax:8,
   dropsVanishTime:150,
