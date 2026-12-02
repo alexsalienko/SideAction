@@ -1812,6 +1812,9 @@ weaponsTypesCount = 3;
 		}
 		//console.log('weaponTypeMax'+weaponTypeMax);
         //let weaponsTypesCount = getRandomIntInclusive(1,weaponTypeMax);
+		console.log('single point starts----------------------------------------');
+		console.log('emenCount:'+enemsCount);
+		console.log('ensDivider',ensDivider);
 		console.log('weaponsTypesCount'+weaponsTypesCount);
         let weaponsTypes = [];
         let weaponsRandCopyMass = gameLevels[gameState.currentLevel].weaponsRandMass.slice();
@@ -1821,11 +1824,11 @@ weaponsTypesCount = 3;
             weaponsTypes.push(cuttedType);
           weaponsRandCopyMass.splice(oneWeaponTypeIndex,1);
         }
-        //console.log('weaponsTypes: ',weaponsTypes); 
+        console.log('weaponsTypes: ',weaponsTypes); 
           
         //create enems objects
 		
-		console.log('ensDivider',ensDivider);
+		
         enemsObjects = [];
 		let weaponGapCounter = 1;
 		let wTypeOrderIndex = 0;
@@ -1867,8 +1870,8 @@ singleEnObj.drop = Object.assign({},dropsSource[weaponsTypes[0]]);
           enemsObjects.push(singleEnObj);
 		weaponGapCounter++;
         }
-          console.log('enemsObjects',enemsObjects);
-          console.log('----------------------------------------');
+          console.log('enemsObjects: ',enemsObjects);
+          console.log('single point ends----------------------------------------');
 let SinglePointObj = {
             step:mapStep,
           unlocked:false,
@@ -1897,7 +1900,7 @@ let SinglePointObj = {
           enemsObjects:enemsObjects,
           };
         }
-console.log('weaponsTypes',weaponsTypes);
+
           column.push(SinglePointObj);
         //console.log('column: ',column);
           //один поинт конец
