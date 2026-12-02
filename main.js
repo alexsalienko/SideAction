@@ -1841,9 +1841,20 @@ weaponsTypesCount = 3;
 		if(weaponGapCounter==weaponContainsEnemGap){
 		//weapon insert starts
 weaponGapCounter = 0;
-			
+			if(weaponsTypes.length>1) {
+			//если хотя бы два типа
+			if(wTypeOrderIndex<weaponsTypes.length){
 			singleEnObj.drop = Object.assign({},dropsSource[weaponsTypes[wTypeOrderIndex]]);
 			wTypeOrderIndex++;
+			} else {
+				let randomTypeIndex = getRandomIntInclusive(0,weaponsTypes.length-1);
+				let randomType = weaponsTypes[randomTypeIndex];
+				singleEnObj.drop = Object.assign({},dropsSource[randomType]]);
+			}
+		} else {
+		//если всего один тип
+singleEnObj.drop = Object.assign({},dropsSource[weaponsTypes[0]]);
+		}
 		//weapon insert ends
 		} else {
 		//insert drop 
