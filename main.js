@@ -1828,6 +1828,7 @@ weaponsTypesCount = 3;
 		console.log('ensDivider',ensDivider);
         enemsObjects = [];
 		let weaponGapCounter = 1;
+		let wTypeOrderIndex = 0;
         for(let i=0;i<enemsCount;i++){
           let enType;
           if(ensTypesCount==1){
@@ -1838,10 +1839,14 @@ weaponsTypesCount = 3;
           singleEnObj = Object.assign({}, enemsSource[enType]);
 		if(i<ensDivider){
 		if(weaponGapCounter==weaponContainsEnemGap){
+		//weapon insert starts
 weaponGapCounter = 0;
-			singleEnObj.drop = Object.assign({},dropsSource['gun']);
+			
+			singleEnObj.drop = Object.assign({},dropsSource[weaponsTypes[wTypeOrderIndex]]);
+			wTypeOrderIndex++;
+		//weapon insert ends
 		} else {
-		//insert drop or weapon
+		//insert drop 
           let randDropMassNumber = getRandomIntInclusive(0, gameLevels[gameState.currentLevel].dropsRandMass.length-1);
           let randDropName = gameLevels[gameState.currentLevel].dropsRandMass[randDropMassNumber];
           singleEnObj.drop = Object.assign({}, dropsSource[randDropName]);
