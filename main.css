@@ -579,3 +579,20 @@ left:0;
 .weapon-select-cell .melee-wrapper{
 position:relative;
 }
+.region-map{
+position:absolute;
+top:0;
+left:0;
+right:0;
+bottom:0;
+border:1px solid green;
+}
+.region-map-point{
+display:flex;
+justify-content:center;
+align-items:center;
+position:absolute;
+width:120px;
+height:120px;
+color:#fff;
+}
