@@ -1847,9 +1847,10 @@ weaponGapCounter = 0;
 			singleEnObj.drop = Object.assign({},dropsSource[weaponsTypes[wTypeOrderIndex]]);
 			wTypeOrderIndex++;
 			} else {
+				//если типы закончились теперь рандомный тип
 				let randomTypeIndex = getRandomIntInclusive(0,weaponsTypes.length-1);
 				let randomType = weaponsTypes[randomTypeIndex];
-				singleEnObj.drop = Object.assign({},dropsSource[randomType]]);
+				singleEnObj.drop = Object.assign({},dropsSource[randomType]);
 			}
 		} else {
 		//если всего один тип
