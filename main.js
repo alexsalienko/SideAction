@@ -2131,7 +2131,8 @@ function renderRegionMap(){
 //functions starting with init	
 sceneRender();
 renderTotalPoints();
-buildMapSections();  
+buildMapSections();
+renderRegionMap();
 function frameBuilder() {
 heroWalking();
 heroAttacks();
