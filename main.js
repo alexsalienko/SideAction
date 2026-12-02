@@ -371,10 +371,40 @@ gameState = {
 
 let gameLevels = [
 	{
-	name:'forest',
+	name:'Forest',
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['small','small-2','medium','medium-2','big','big-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
+	newWeapons:['gun','machineGun'],
+	unlocked:true,
+	},
+	{
+	name:'Mines',
+	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
+  enemsRandMass: ['small','small-2'],
+  weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
+		newWeapons:['rifle'],
+	},
+	{
+	name:'Park',
+	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
+  enemsRandMass: ['medium-2'],
+  weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
+		newWeapons:['machete'],
+	},
+	{
+	name:'Basement',
+	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
+  enemsRandMass: ['big-2'],
+  weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
+		newWeapons:['knife'],
+	},
+	{
+	name:'Laboratory',
+	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
+  enemsRandMass: ['big'],
+  weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
+		newWeapons:['axe'],
 	},
 ]
 
