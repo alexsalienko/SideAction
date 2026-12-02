@@ -2159,7 +2159,7 @@ crelRegMapPoint.style.border = '1px solid violet';
 		if(!gameLevels[i].gameStartingPoint && !gameLevels[i].gameFinishingPoint){
 crelRegMapPoint.style.border = '1px solid white';
 		}
-		if(gameLevels[i].unlocked && !gameLevels[i].startingGamePoint){
+		if(gameLevels[i].unlocked && !gameLevels[i].gameStartingPoint){
 			crelRegMapPoint.innerHTML+='<div style="color:yellow;">Unlocked</div>';
 		} else {
 			crelRegMapPoint.innerHTML+='<div style="color:gray;">Locked</div>';
