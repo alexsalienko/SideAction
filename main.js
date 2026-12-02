@@ -1031,7 +1031,7 @@ if(currentRoom.projectiles){
 
 
 function projectilesCollision(){
-    if(currentRoom.projectiles.length){
+    if(currentRoom.projectiles){
     for(let i=0;i<currentRoom.projectiles.length;i++){
       let proj = currentRoom.projectiles[i];
       if(proj.direction=='toLeft'){
