@@ -1293,6 +1293,7 @@ function moveEnemies(){
 }//move enems ends
 
 function dropsCollision(){
+	if(currentRoom.drops){
    for (let i=0;i<currentRoom.drops.length;i++) {
         singleDrop = currentRoom.drops[i];
         if(currentRoom.hero.direction=='toRight'){
@@ -1323,6 +1324,7 @@ function dropsCollision(){
           }
         }
    }
+}
 }
 
 function dropPickingResult(i){
