@@ -1171,6 +1171,7 @@ if(currentRoom.hero.weapon.durability){
 }
     
 function moveEnemies(){
+	if(currentRoom.enems){
   for(let i=0;i<currentRoom.enems.length;i++){
         if(!currentRoom.enems[i].dead){
       let singleEn = currentRoom.enems[i];
@@ -1288,6 +1289,7 @@ function moveEnemies(){
     domEn.style.left = singleEn.left+'px';
   }
   }
+	}
 }//move enems ends
 
 function dropsCollision(){
