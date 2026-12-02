@@ -589,6 +589,7 @@ border:1px solid green;
 }
 .region-map-point{
 display:flex;
+flex-direction:column;
 justify-content:center;
 align-items:center;
 position:absolute;
