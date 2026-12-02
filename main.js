@@ -361,7 +361,7 @@ dropsSource = {
 
 gameState = {
   gameOver:false,
-  currentLevel:0,
+  currentLevel:1,
   playerPoints:0,
   mapPointSections:[],
   mapPoints:[],
@@ -2155,8 +2155,13 @@ function renderRegionMap(){
 		} else {
 			crelRegMapPoint.innerHTML="<div style="color:gray;">Locked</div>";
 		}
+		crelRegMapPoint.onclick = selectRegionPoint();
 	}
 	domScene.append(crelRegMap);
+}
+
+function selectRegionPoint(){
+	alert(1);
 }
 
 //functions starting with init	
