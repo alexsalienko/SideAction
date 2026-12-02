@@ -2110,6 +2110,16 @@ function checkIfStageCleared(){
 	}
 }
 
+
+function renderRegionMap(){
+  if(document.getElementById('region-map')!=null){
+    document.getElementById('region-map').remove();
+  }
+  let crelRegMap = document.createElement('div');
+	crelRegMap.id - 'region-map';
+	crelRegMap.className = 'region-map';
+}
+
 //functions starting with init	
 sceneRender();
 renderTotalPoints();
