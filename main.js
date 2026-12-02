@@ -375,6 +375,8 @@ let gameLevels = [
 	gameStartingPoint:true,
 	unlocked:true,
 	passed:true,
+	top:200,
+	left:30,
 	},
 	{
 	name:'Forest',
@@ -383,6 +385,8 @@ let gameLevels = [
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 	newWeapons:['gun','machineGun'],
 	unlocked:true,
+	top:100,
+	left:100,
 	},
 	{
 	name:'Mines',
@@ -390,6 +394,8 @@ let gameLevels = [
   enemsRandMass: ['small','small-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:['rifle'],
+	top:250,
+	left:250,
 	},
 	{
 	name:'Park',
@@ -397,6 +403,8 @@ let gameLevels = [
   enemsRandMass: ['medium-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:['machete'],
+		top:70,
+	left:400,
 	},
 	{
 	name:'Basement',
@@ -404,6 +412,8 @@ let gameLevels = [
   enemsRandMass: ['big-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:['knife'],
+	top:450,
+	left:600,
 	},
 	{
 	name:'Laboratory',
@@ -411,10 +421,14 @@ let gameLevels = [
   enemsRandMass: ['big'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:['axe'],
+		top:100,
+	left:700,
 	},
 	{
 	name:'Exit Point',
 	gameFinishingPoint:true,
+	top:300,
+	left:800,
 	},
 ]
 
@@ -2131,9 +2145,16 @@ function renderRegionMap(){
 	for(let i=0;i<gameLevels.length;i++){
 		let crelRegMapPoint = document.createElement('div');
 		crelRegMapPoint.setAttribute('data-point-id',i);
+		crelRegMapPoint.style.top = gameLevels[i].top+'px';
+		crelRegMapPoint.style.left = gameLevels[i].left+'px';
 		crelRegMapPoint.className = 'region-map-point';
 		crelRegMapPoint.append(gameLevels[i].name);
 		crelRegMap.append(crelRegMapPoint);
+		if(gameLevels[i].unlocked){
+			crelRegMapPoint.innerHTML="<div style="color:yellow;">Unlocked</div>";
+		} else {
+			crelRegMapPoint.innerHTML="<div style="color:gray;">Locked</div>";
+		}
 	}
 	domScene.append(crelRegMap);
 }
