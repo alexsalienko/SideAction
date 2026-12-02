@@ -1143,7 +1143,7 @@ if(currentRoom.hero.weapon.durability){
     crelDropItem.style.left=currentDropObj.left+'px';
 
     if(currentDropObj.type=='weapon'){
-		crelDropItem.classlist.add('weapon-drop');
+		crelDropItem.classList.add('weapon-drop');
           crelDropItem.style.border = '1px solid white';
     crelDropItem.style.color = 'white';
       crelDropItem.innerHTML = weaponsSource[currentDropObj.name].pic;
