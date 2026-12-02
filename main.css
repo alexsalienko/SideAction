@@ -576,3 +576,6 @@ border-radius:0;
 top:0;
 left:0;
 }
+.weapon-select-cell .melee-wrapper{
+position:relative;
+}
