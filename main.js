@@ -2151,9 +2151,9 @@ function renderRegionMap(){
 		crelRegMapPoint.append(gameLevels[i].name);
 		crelRegMap.append(crelRegMapPoint);
 		if(gameLevels[i].unlocked){
-			crelRegMapPoint.innerHTML="<div style="color:yellow;">Unlocked</div>";
+			crelRegMapPoint.innerHTML='<div style="color:yellow;">Unlocked</div>';
 		} else {
-			crelRegMapPoint.innerHTML="<div style="color:gray;">Locked</div>";
+			crelRegMapPoint.innerHTML='<div style="color:gray;">Locked</div>';
 		}
 		crelRegMapPoint.onclick = selectRegionPoint();
 	}
