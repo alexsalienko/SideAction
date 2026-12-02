@@ -203,7 +203,7 @@ enemsSource = {
   'small':{
     name:'small',
 	outerBoxWidth: 60,
-	outerBoxHeight: 60,
+	outerBoxHeight: 90,
     damage:5,
     speed:5,//25,
     health:5,//10,
@@ -216,7 +216,7 @@ enemsSource = {
   'small-2':{
     name:'small',
 	outerBoxWidth: 50,
-	outerBoxHeight: 80,
+	outerBoxHeight: 100,
     damage:5,
     speed:4,//25,
     health:5,//10,
