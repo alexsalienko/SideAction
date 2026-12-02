@@ -2116,8 +2116,16 @@ function renderRegionMap(){
     document.getElementById('region-map').remove();
   }
   let crelRegMap = document.createElement('div');
-	crelRegMap.id - 'region-map';
+	crelRegMap.id = 'region-map';
 	crelRegMap.className = 'region-map';
+	for(let i=0;i<gameLevels.length;i++){
+		let crelRegMapPoint = document.createElement('div');
+		crelRegMapPoint.setAttribute('data-point-id',i);
+		crelRegMapPoint.className = 'region-map-point';
+		crelRegMapPoint.append(gameLevels[i].name);
+		crelRegMap.append(crelRegMapPoint);
+	}
+	domScene.append(crelRegMap);
 }
 
 //functions starting with init	
