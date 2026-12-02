@@ -572,3 +572,7 @@ color:violet;
 .weapon-drop{
 border-radius:0;
 }
+.weapon-drop .gun-wrapper{
+top:0;
+left:0;
+}
