@@ -371,6 +371,12 @@ gameState = {
 
 let gameLevels = [
 	{
+	name:'Enter Point',
+	gameStartingPoint:true,
+	unlocked:true,
+	passed:true,
+	},
+	{
 	name:'Forest',
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['small','small-2','medium','medium-2','big','big-2'],
@@ -405,6 +411,10 @@ let gameLevels = [
   enemsRandMass: ['big'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:['axe'],
+	},
+	{
+	name:'Exit Point',
+	gameFinishingPoint:true,
 	},
 ]
 
