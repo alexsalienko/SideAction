@@ -1143,6 +1143,7 @@ if(currentRoom.hero.weapon.durability){
     crelDropItem.style.left=currentDropObj.left+'px';
 
     if(currentDropObj.type=='weapon'){
+		crelDropItem.classlist.add('weapon-drop');
           crelDropItem.style.border = '1px solid white';
     crelDropItem.style.color = 'white';
       crelDropItem.innerHTML = weaponsSource[currentDropObj.name].pic;
@@ -1871,7 +1872,7 @@ singleEnObj.drop = Object.assign({},dropsSource[weaponsTypes[0]]);
 		weaponGapCounter++;
         }
           console.log('enemsObjects: ',enemsObjects);
-          console.log('single point ends----------------------------------------');
+          console.log('------------------------------single point ends');
 let SinglePointObj = {
             step:mapStep,
           unlocked:false,
