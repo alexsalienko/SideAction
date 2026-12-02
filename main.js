@@ -2148,6 +2148,7 @@ function renderRegionMap(){
 		crelRegMapPoint.style.top = gameLevels[i].top+'px';
 		crelRegMapPoint.style.left = gameLevels[i].left+'px';
 		crelRegMapPoint.className = 'region-map-point';
+		crelRegMapPoint.innerHTML='<div style="font-weight:700">'+i+'</div>';
 		crelRegMapPoint.append(gameLevels[i].name);
 		crelRegMap.append(crelRegMapPoint);
 		if(gameLevels[i].gameStartingPoint){
@@ -2161,7 +2162,7 @@ crelRegMapPoint.style.border = '1px solid white';
 		}
 		if(gameLevels[i].unlocked && !gameLevels[i].gameStartingPoint){
 			crelRegMapPoint.innerHTML+='<div style="color:yellow;">Unlocked</div>';
-		} else {
+		} else if(!gameLevels[i].gameStartingPoint){
 			crelRegMapPoint.innerHTML+='<div style="color:gray;">Locked</div>';
 		}
 	}
