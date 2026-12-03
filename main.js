@@ -2203,6 +2203,10 @@ function selectRegionPoint(){
 	}
 }
 
+function blinking(){
+
+}
+
 //functions starting with init	
 sceneRender();
 renderTotalPoints();
