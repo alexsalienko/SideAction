@@ -2150,7 +2150,7 @@ function renderRegionMap(){
 		crelRegMapPoint.className = 'region-map-point';
 		crelRegMapPoint.innerHTML='<div style="font-weight:700">'+i+'</div>';
 		crelRegMapPoint.append(gameLevels[i].name);
-		crelRegMap.append(crelRegMapPoint);
+		
 		if(gameLevels[i].gameStartingPoint){
 crelRegMapPoint.style.border = '1px solid yellow';
 		}
@@ -2165,7 +2165,12 @@ crelRegMapPoint.style.border = '1px solid white';
 		} else if(!gameLevels[i].gameStartingPoint){
 			crelRegMapPoint.innerHTML+='<div style="color:gray;">Locked</div>';
 		}
+		crelRegMap.append(crelRegMapPoint);
 	}
+	let crelRegionHeroMarker = document.createElement('div');
+	crelRegionHeroMarker.id = 'region-hero-marker';
+	crelRegionHeroMarker.class = 'region-hero-marker';
+	crelRegMap.append(crelRegionHeroMarker);
 	domScene.append(crelRegMap);
 	let pointsCollection = document.getElementsByClassName('region-map-point');
 	for(let i=0;i<pointsCollection.length;i++){
