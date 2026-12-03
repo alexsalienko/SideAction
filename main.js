@@ -361,7 +361,7 @@ dropsSource = {
 
 gameState = {
   gameOver:false,
-  currentLevel:1,
+  currentLevel:0,
   playerPoints:0,
   mapPointSections:[],
   mapPoints:[],
@@ -2174,13 +2174,16 @@ crelRegMapPoint.style.border = '1px solid white';
 }
 
 function selectRegionPoint(){
-	alert(1);
+	let currentLevelId = this.getAttribute('data-point);
+	if(gameLevels[currentLevelId].unlocked){
+	gameState.currentLevel = gameState.currentLevel+1;
+	buildMapSections();
+	}
 }
 
 //functions starting with init	
 sceneRender();
 renderTotalPoints();
-buildMapSections();
 renderRegionMap();
 function frameBuilder() {
 heroWalking();
