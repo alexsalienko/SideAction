@@ -2169,7 +2169,7 @@ crelRegMapPoint.style.border = '1px solid white';
 	}
 	let crelRegionHeroMarker = document.createElement('div');
 	crelRegionHeroMarker.id = 'region-hero-marker';
-	crelRegionHeroMarker.class = 'region-hero-marker';
+	crelRegionHeroMarker.className = 'region-hero-marker';
 	crelRegMap.append(crelRegionHeroMarker);
 	domScene.append(crelRegMap);
 	let pointsCollection = document.getElementsByClassName('region-map-point');
@@ -2180,7 +2180,7 @@ crelRegMapPoint.style.border = '1px solid white';
 
 function selectRegionPoint(){
 	let currentLevelId = +this.getAttribute('data-point');
-	if(gameLevels[currentLevelId].unlocked && !gameLevels[currentLevelId].gameStartingPoint && !gameLevels[currentLevelId].gameFinishingPoint){
+	if(gameLevels[currentLevelId].unlocked /*&& !gameLevels[currentLevelId].gameStartingPoint && !gameLevels[currentLevelId].gameFinishingPoint*/){
 	gameState.currentLevel = gameState.currentLevel+1;
 	buildMapSections();
 	renderMap();
