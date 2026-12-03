@@ -375,8 +375,8 @@ let gameLevels = [
 	gameStartingPoint:true,
 	unlocked:true,
 	passed:true,
-	top:200,
-	left:30,
+	top:135,
+	left:40,
 	},
 	{
 	name:'Forest',
@@ -394,8 +394,8 @@ let gameLevels = [
   enemsRandMass: ['small','small-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:['rifle'],
-	top:250,
-	left:250,
+	top:552,
+	left:166,
 	},
 	{
 	name:'Park',
