@@ -2178,6 +2178,7 @@ function selectRegionPoint(){
 	if(gameLevels[currentLevelId].unlocked){
 	gameState.currentLevel = gameState.currentLevel+1;
 	buildMapSections();
+	renderMap();
 	}
 }
 
@@ -2195,7 +2196,7 @@ moveEnemies();
 dropsCollision();
 }
 
-renderMap();
+//renderMap();
 
 document.addEventListener('keydown',keydown);
 document.addEventListener('keyup',keyup);
