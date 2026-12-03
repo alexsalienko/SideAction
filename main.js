@@ -2174,7 +2174,7 @@ crelRegMapPoint.style.border = '1px solid white';
 }
 
 function selectRegionPoint(){
-	let currentLevelId = this.getAttribute('data-point');
+	let currentLevelId = +this.getAttribute('data-point');
 	if(gameLevels[currentLevelId].unlocked){
 	gameState.currentLevel = gameState.currentLevel+1;
 	buildMapSections();
