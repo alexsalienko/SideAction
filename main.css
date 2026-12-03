@@ -602,6 +602,9 @@ color:#fff;
     width:40px;
     height:40px;
     border:1px solid red;
+        top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
 }
 .region-hero-marker:before{
     position:absolute;
