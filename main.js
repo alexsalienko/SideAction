@@ -2170,6 +2170,8 @@ crelRegMapPoint.style.border = '1px solid white';
 	let crelRegionHeroMarker = document.createElement('div');
 	crelRegionHeroMarker.id = 'region-hero-marker';
 	crelRegionHeroMarker.className = 'region-hero-marker';
+	crelRegionHeroMarker.top = gameLevels[gameState.currentLevel].top+'px';
+	crelRegionHeroMarker.left = gameLevels[gameState.currentLevel].left+'px';
 	crelRegMap.append(crelRegionHeroMarker);
 	domScene.append(crelRegMap);
 	let pointsCollection = document.getElementsByClassName('region-map-point');
