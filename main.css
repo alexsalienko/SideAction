@@ -596,6 +596,10 @@ position:absolute;
 width:120px;
 height:120px;
 color:#fff;
+transition:all 0.3s ease;
+}
+.region-map-point:hover{
+opacity:0.6;
 }
 .region-hero-marker{
     position:absolute;
