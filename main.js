@@ -2197,8 +2197,9 @@ function selectRegionPoint(){
 	console.log('Выбранный уровень', gameLevels[currentLevelId]);
 	gameState.currentLevel = gameState.currentLevel+1;
 	buildMapSections();
-	renderMap();
 	toggleRegionMap();
+	renderMap();
+	toggleMap();
 	}
 }
 
