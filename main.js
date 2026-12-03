@@ -2182,7 +2182,7 @@ crelRegMapPoint.style.border = '1px solid white';
 
 function selectRegionPoint(){
 	let currentLevelId = +this.getAttribute('data-point');
-	if(gameLevels[currentLevelId].unlocked /*&& !gameLevels[currentLevelId].gameStartingPoint && !gameLevels[currentLevelId].gameFinishingPoint*/){
+	if(gameLevels[currentLevelId].unlocked && !gameLevels[currentLevelId].gameStartingPoint && !gameLevels[currentLevelId].gameFinishingPoint){
 	console.log('Выбранный уровень', gameLevels[currentLevelId]);
 	gameState.currentLevel = gameState.currentLevel+1;
 	buildMapSections();
