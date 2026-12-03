@@ -2152,13 +2152,13 @@ function renderRegionMap(){
   }
   let crelRegMap = document.createElement('div');
 	crelRegMap.id = 'region-map';
-	crelRegMap.className = 'region-map';
+	crelRegMap.className = 'region-map map-visible';
 	for(let i=0;i<gameLevels.length;i++){
 		let crelRegMapPoint = document.createElement('div');
 		crelRegMapPoint.setAttribute('data-point-id',i);
 		crelRegMapPoint.style.top = gameLevels[i].top+'px';
 		crelRegMapPoint.style.left = gameLevels[i].left+'px';
-		crelRegMapPoint.className = 'region-map-point map-visible';
+		crelRegMapPoint.className = 'region-map-point';
 		crelRegMapPoint.innerHTML='<div style="font-weight:700">'+i+'</div>';
 		crelRegMapPoint.append(gameLevels[i].name);
 		
