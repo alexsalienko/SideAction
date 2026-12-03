@@ -2061,6 +2061,17 @@ function toggleMap(){
 	pauseGame();
 }
 
+function toggleRegionMap(){
+	let rendMap = document.getElementById('region-map');
+	if(rendMap.classList.contains('map-visible')){
+		rendMap.classList.remove('map-visible');
+		rendMap.classList.add('map-hidden');
+	} else if (rendMap.classList.contains('map-hidden')) {
+		rendMap.classList.remove('map-hidden');
+		rendMap.classList.add('map-visible');
+	}
+}
+
 function addEventsOnMap(){
   let pointSelectsCollection = document.getElementsByClassName('point-select-btn');
   for(let i=0;i<pointSelectsCollection.length;i++){
@@ -2147,7 +2158,7 @@ function renderRegionMap(){
 		crelRegMapPoint.setAttribute('data-point-id',i);
 		crelRegMapPoint.style.top = gameLevels[i].top+'px';
 		crelRegMapPoint.style.left = gameLevels[i].left+'px';
-		crelRegMapPoint.className = 'region-map-point';
+		crelRegMapPoint.className = 'region-map-point map-visible';
 		crelRegMapPoint.innerHTML='<div style="font-weight:700">'+i+'</div>';
 		crelRegMapPoint.append(gameLevels[i].name);
 		
@@ -2187,6 +2198,7 @@ function selectRegionPoint(){
 	gameState.currentLevel = gameState.currentLevel+1;
 	buildMapSections();
 	renderMap();
+	toggleRegionMap();
 	}
 }
 
