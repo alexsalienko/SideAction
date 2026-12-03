@@ -385,8 +385,8 @@ let gameLevels = [
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 	newWeapons:['gun','machineGun'],
 	unlocked:true,
-	top:100,
-	left:100,
+	top:552,
+	left:166,
 	},
 	{
 	name:'Mines',
@@ -394,8 +394,8 @@ let gameLevels = [
   enemsRandMass: ['small','small-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:['rifle'],
-	top:552,
-	left:166,
+	top:100,
+	left:100,
 	},
 	{
 	name:'Park',
