@@ -24,8 +24,8 @@ gameSettings = {
   <div style="opacity:0.9;left:5px;top:10px;" data-speed="3" class="blood-box"></div>
   `,
   maxEnemsOnSide:4,
-  roomEnMin:6,
-  roomEnMax:6,
+  roomEnMin:12,
+  roomEnMax:12,
   waveEnemsMin:4,
   waveEnemsMax:8,
   dropsVanishTime:150,
