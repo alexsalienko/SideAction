@@ -2217,7 +2217,7 @@ for(let i=0;i<blinkingCollection.length;i++){
 	let singleBlinks = blinkingCollection[i];
 	//define speed
 	let blinkSpeed;
-	if(singleBlinks.getAttribute('blinking'){
+	if(singleBlinks.getAttribute('blinking')){
 blinkSpeed = +singleBlinks.getAttribute('blinking');
 	} else {
 blinkSpeed = 0.1;
