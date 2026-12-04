@@ -16,9 +16,9 @@ gameSettings = {
   floorBottom:100,
   enemsGap:5,
   enemyDeathDom:`
-  <div style="opacity:1;left:0;top:0;" data-speed="0.1" class="blood-box"></div>
-  <div style="opacity:0.9;left:30px;top:30px;" data-speed="0.2" class="blood-box"></div>
-  <div style="opacity:0.5;left:80px;top:20px;" data-speed="0.3" class="blood-box"></div>
+  <div style="opacity:1;left:0;top:0;" data-speed="1" class="blood-box"></div>
+  <div style="opacity:0.9;left:30px;top:30px;" data-speed="2" class="blood-box"></div>
+  <div style="opacity:0.5;left:80px;top:20px;" data-speed="3" class="blood-box"></div>
   <div style="opacity:0.8;left:50px;top:50px;" data-speed="1" class="blood-box"></div>
   <div style="opacity:0.7;left:10px;top:70px;" data-speed="2" class="blood-box"></div>
   <div style="opacity:0.9;left:5px;top:10px;" data-speed="3" class="blood-box"></div>
@@ -949,13 +949,13 @@ let boxesCollection = singleWrapper.getElementsByClassName('blood-box');
     let opacityDecr;
     let topDecr;
     if(speed==1){
-      opacityDecr = 0.1;
+      opacityDecr = 0.05;
       topDecr = 1;
     } else if(speed==2) {
-      opacityDecr = 0.2;
+      opacityDecr = 0.07;
       topDecr = 2;
     } else if(speed==3) {
-      opacityDecr = 0.3;
+      opacityDecr = 0.1;
       topDecr = 3;
     }
     if(+singleBbox.style.opacity>0){
@@ -2078,7 +2078,11 @@ function toggleRegionMap(){
 function addEventsOnMap(){
   let pointSelectsCollection = document.getElementsByClassName('point-select-btn');
   for(let i=0;i<pointSelectsCollection.length;i++){
+	if(gameState.mapPoints[i].finishingPoint) {
+pointSelectsCollection[i].onclick=unlockNextRegion;
+	} else {
     pointSelectsCollection[i].onclick=mapPointSelect;
+	}
   }
 }
 
@@ -2238,6 +2242,13 @@ blinkSpeed = 0.1;
 	}
 }
 	
+}
+
+function unlockNextRegion() {
+	gameLevels[gamesettings.currentLevel].passed = true;
+	gameLevels[gamesettings.currentLevel+1].unlocked = true;
+	renderRegionMap();
+	toggleRegionMap();
 }
 
 //functions starting with init	
