@@ -2187,7 +2187,8 @@ crelRegMapPoint.style.border = '1px solid white';
 	crelRegionHeroMarker.style.top = gameLevels[gameState.currentLevel].top+'px';
 	crelRegionHeroMarker.style.left = gameLevels[gameState.currentLevel].left+'px';
 	crelRegionHeroMarker.style.opacity = 1;
-	crelRegionHeroMarker.setAttribute('blinked',true);
+	crelRegionHeroMarker.setAttribute('blinking',0.01);
+	crelRegionHeroMarker.setAttribute('blink-dir','toHide');
 	crelRegMap.append(crelRegionHeroMarker);
 	domScene.append(crelRegMap);
 	let pointsCollection = document.getElementsByClassName('region-map-point');
@@ -2209,18 +2210,34 @@ function selectRegionPoint(){
 }
 
 function blinking(){
-let blinkingCollection = document.querySelectorAll('[blinked]');
+let blinkingCollection = document.querySelectorAll('[blinking]');
 
 
 for(let i=0;i<blinkingCollection.length;i++){
 	let singleBlinks = blinkingCollection[i];
-	if(+singleBlinks.style.opacity>0 || +singleBlinks.style.opacity>1 || +singleBlinks.style.opacity==1){
-		singleBlinks.style.opacity = +singleBlinks.style.opacity-0.1;
-	} else if(+singleBlinks.style.opacity<0 || singleBlinks.style.opacity == 0){
-singleBlinks.style.opacity = +singleBlinks.style.opacity+0.1;
+	//define speed
+	let blinkSpeed;
+	if(singleBlinks.getAttribute('blinking'){
+blinkSpeed = +singleBlinks.getAttribute('blinking');
+	} else {
+blinkSpeed = 0.1;
 	}
-	
+	//change directions
+	if(+singleBlinks.style.opacity>1){
+		singleBlinks.removeAttribute('blink-dir');
+		singleBlinks.setAttribute('blink-dir','toHide');
+	} else if(+singleBlinks.style.opacity<0){
+		singleBlinks.removeAttribute('blink-dir');
+		singleBlinks.setAttribute('blink-dir','toShow');
+	}
+	//change opacity
+	if(singleBlinks.getAttribute('blink-dir')=='toHide'){
+		singleBlinks.style.opacity = +singleBlinks.style.opacity-blinkSpeed;
+	} else if(singleBlinks.getAttribute('blink-dir')=='toShow'){
+		singleBlinks.style.opacity = +singleBlinks.style.opacity+blinkSpeed;
+	}
 }
+	
 }
 
 //functions starting with init	
