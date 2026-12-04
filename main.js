@@ -16,9 +16,9 @@ gameSettings = {
   floorBottom:100,
   enemsGap:5,
   enemyDeathDom:`
-  <div style="opacity:1;left:0;top:0;" data-speed="1" class="blood-box"></div>
-  <div style="opacity:0.9;left:30px;top:30px;" data-speed="2" class="blood-box"></div>
-  <div style="opacity:0.5;left:80px;top:20px;" data-speed="3" class="blood-box"></div>
+  <div style="opacity:1;left:0;top:0;" data-speed="0.1" class="blood-box"></div>
+  <div style="opacity:0.9;left:30px;top:30px;" data-speed="0.2" class="blood-box"></div>
+  <div style="opacity:0.5;left:80px;top:20px;" data-speed="0.3" class="blood-box"></div>
   <div style="opacity:0.8;left:50px;top:50px;" data-speed="1" class="blood-box"></div>
   <div style="opacity:0.7;left:10px;top:70px;" data-speed="2" class="blood-box"></div>
   <div style="opacity:0.9;left:5px;top:10px;" data-speed="3" class="blood-box"></div>
