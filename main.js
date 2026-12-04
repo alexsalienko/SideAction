@@ -35,7 +35,7 @@ gameSettings = {
   inventoryGap:30,
   inventoryCellWidth:150,
   inventoryCellHeight:110,
-  mapPointsMax:20,
+  mapPointsMax:5,
 }
 
 heroSource = {
