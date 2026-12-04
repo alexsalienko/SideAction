@@ -2209,7 +2209,7 @@ function selectRegionPoint(){
 }
 
 function blinking(){
-let blinkingCollection = document.querySelector('[blinked]');
+let blinkingCollection = document.querySelectorAll('[blinked]');
 blinkingCollection[0].style.background = 'red';
 //console.log('blinkingCollection',blinkingCollection);
 for(let i=0;i<blinkingCollection.length;i++){
