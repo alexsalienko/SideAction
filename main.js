@@ -2183,6 +2183,8 @@ crelRegMapPoint.style.border = '1px solid white';
 	crelRegionHeroMarker.className = 'region-hero-marker';
 	crelRegionHeroMarker.style.top = gameLevels[gameState.currentLevel].top+'px';
 	crelRegionHeroMarker.style.left = gameLevels[gameState.currentLevel].left+'px';
+	crelRegionHeroMarker.style.opacity = 1;
+	crelRegionHeroMarker.setAttribute('blinked',true);
 	crelRegMap.append(crelRegionHeroMarker);
 	domScene.append(crelRegMap);
 	let pointsCollection = document.getElementsByClassName('region-map-point');
@@ -2204,7 +2206,15 @@ function selectRegionPoint(){
 }
 
 function blinking(){
-
+let blinkingCollection = document.querySelector('[blinked]');
+for(let i=0;i<blinkingCollection.length;i++){
+	let singleBlinks = blinkingCollection[i];
+	if(+singleBlinks.style.opacity>0 || +singleBlinks.style.opacity>1 || +singleBlinks.style.opacity==1){
+		singleBlinks.style.opacity = +singleBlinks.style.opacity-0.1;
+	} else if(+singleBlinks.style.opacity<0 || singleBlinks.style.opacity == 0){
+singleBlinks.style.opacity = +singleBlinks.style.opacity+0.1;
+	}
+}
 }
 
 //functions starting with init	
@@ -2219,6 +2229,7 @@ moveProjectiles();
 projectilesCollision();
 moveEnemies();
 dropsCollision();
+blinking();
 }
 
 //renderMap();
