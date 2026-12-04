@@ -875,6 +875,9 @@ fadeOut();
 fadeIn();
 floatTop();
 floatDown();
+
+blinking();
+	
 //Fade Out
  /* let fadeOutCollection = document.querySelectorAll('[fade-out]');
   for (let i=0;i<fadeOutCollection.length;i++) {
@@ -2229,7 +2232,6 @@ moveProjectiles();
 projectilesCollision();
 moveEnemies();
 dropsCollision();
-blinking();
 }
 
 //renderMap();
