@@ -2210,6 +2210,7 @@ function selectRegionPoint(){
 
 function blinking(){
 let blinkingCollection = document.querySelector('[blinked]');
+console.log('blinkingCollection',blinkingCollection);
 for(let i=0;i<blinkingCollection.length;i++){
 	let singleBlinks = blinkingCollection[i];
 	if(+singleBlinks.style.opacity>0 || +singleBlinks.style.opacity>1 || +singleBlinks.style.opacity==1){
