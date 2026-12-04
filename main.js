@@ -2210,17 +2210,16 @@ function selectRegionPoint(){
 
 function blinking(){
 let blinkingCollection = document.querySelectorAll('[blinked]');
-blinkingCollection[0].style.background = 'red';
-//console.log('blinkingCollection',blinkingCollection);
+
+
 for(let i=0;i<blinkingCollection.length;i++){
 	let singleBlinks = blinkingCollection[i];
-	singleBlinks.style.background = 'red';
-	/*if(+singleBlinks.style.opacity>0 || +singleBlinks.style.opacity>1 || +singleBlinks.style.opacity==1){
+	if(+singleBlinks.style.opacity>0 || +singleBlinks.style.opacity>1 || +singleBlinks.style.opacity==1){
 		singleBlinks.style.opacity = +singleBlinks.style.opacity-0.1;
 	} else if(+singleBlinks.style.opacity<0 || singleBlinks.style.opacity == 0){
 singleBlinks.style.opacity = +singleBlinks.style.opacity+0.1;
 	}
-	*/
+	
 }
 }
 
