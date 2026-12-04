@@ -2187,7 +2187,7 @@ crelRegMapPoint.style.border = '1px solid white';
 	crelRegionHeroMarker.style.top = gameLevels[gameState.currentLevel].top+'px';
 	crelRegionHeroMarker.style.left = gameLevels[gameState.currentLevel].left+'px';
 	crelRegionHeroMarker.style.opacity = 1;
-	crelRegionHeroMarker.setAttribute('blinking');
+	crelRegionHeroMarker.setAttribute('blinking','');
 	crelRegionHeroMarker.setAttribute('blink-dir','toHide');
 	crelRegMap.append(crelRegionHeroMarker);
 	domScene.append(crelRegMap);
