@@ -382,7 +382,7 @@ let gameLevels = [
 	name:'Forest',
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['small','small-2','medium','medium-2','big','big-2'],
-  weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
+  weaponsRandMass:['machineGun','machineGun','machineGun']// ['gun','machineGun','rifle','knife','machete','axe'],
 	newWeapons:['gun','machineGun'],
 	unlocked:true,
 	top:552,
