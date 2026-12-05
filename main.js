@@ -2068,6 +2068,7 @@ function toggleMap(){
 }
 
 function toggleRegionMap(){
+	console.log('toggleRegionMap executed');
 	let rendMap = document.getElementById('region-map');
 	if(rendMap.classList.contains('map-visible')){
 		rendMap.classList.remove('map-visible');
@@ -2250,6 +2251,7 @@ blinkSpeed = 0.1;
 function unlockNextRegion() {
 	gameLevels[gameState.currentLevel].passed = true;
 	gameLevels[gameState.currentLevel+1].unlocked = true;
+	delete gameLevels[gameState.currentLevel].unlocked;
 	toggleMap();
 	renderRegionMap();
 	toggleRegionMap();
