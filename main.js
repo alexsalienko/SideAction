@@ -2248,8 +2248,8 @@ blinkSpeed = 0.1;
 }
 
 function unlockNextRegion() {
-	gameLevels[gameSettings.currentLevel].passed = true;
-	gameLevels[gameSettings.currentLevel+1].unlocked = true;
+	gameLevels[gameState.currentLevel].passed = true;
+	gameLevels[gameState.currentLevel+1].unlocked = true;
 	renderRegionMap();
 	toggleRegionMap();
 }
