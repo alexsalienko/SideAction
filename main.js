@@ -2038,6 +2038,9 @@ function renderMap(){
     let crelStartBtn = document.createElement('button');
     crelStartBtn.append('select');
     crelStartBtn.className='point-select-btn';
+	if(singleCol[r].finishingPoint){
+crelStartBtn.id='finish-level-btn';
+	}
     crelRow.append(crelStartBtn);
     }
     crelCol.append(crelRow);
@@ -2078,7 +2081,7 @@ function toggleRegionMap(){
 function addEventsOnMap(){
   let pointSelectsCollection = document.getElementsByClassName('point-select-btn');
   for(let i=0;i<pointSelectsCollection.length;i++){
-	if(gameState.mapPoints[i].finishingPoint) {
+	if(pointSelectsCollection[i].id=='finish-level-btn') {
 pointSelectsCollection[i].onclick=unlockNextRegion;
 	} else {
     pointSelectsCollection[i].onclick=mapPointSelect;
