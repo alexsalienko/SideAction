@@ -2250,6 +2250,7 @@ blinkSpeed = 0.1;
 function unlockNextRegion() {
 	gameLevels[gameState.currentLevel].passed = true;
 	gameLevels[gameState.currentLevel+1].unlocked = true;
+	toggleMap();
 	renderRegionMap();
 	toggleRegionMap();
 }
