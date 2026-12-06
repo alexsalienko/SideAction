@@ -585,7 +585,9 @@ top:0;
 left:0;
 right:0;
 bottom:0;
-border:1px solid green;
+border:1px solid violet;
+background:#000;
+z-index:9;
 }
 .region-map-point{
 display:flex;
