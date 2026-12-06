@@ -1783,9 +1783,12 @@ function updateWeaponBar(){
   }
   }
 
+function renderGameFinishedScreen(){
 
+}
 
 function buildMapSections(){
+gameState.mapPointSections=[];
   let iter = 'odd';
   let step = 1;
   let patternMatched = false;
@@ -1832,6 +1835,7 @@ colsQuant = 0;
 }
 
 function buildMapPoints(){
+gameState.mapPoints = [];
   let mapStep = 0;
    for(let a=0;a<gameState.mapPointSections.length;a++){
       //Одна секция
