@@ -2163,7 +2163,7 @@ function renderRegionMap(){
   }
   let crelRegMap = document.createElement('div');
 	crelRegMap.id = 'region-map';
-	crelRegMap.className = 'region-map map-visible';
+	crelRegMap.className = 'region-map map-hidden';
 	for(let i=0;i<gameLevels.length;i++){
 		let crelRegMapPoint = document.createElement('div');
 		crelRegMapPoint.setAttribute('data-point-id',i);
