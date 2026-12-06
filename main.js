@@ -2272,7 +2272,7 @@ dropsCollision();
 }
 
 //renderMap();
-
+toggleRegionMap();
 document.addEventListener('keydown',keydown);
 document.addEventListener('keyup',keyup);
 
