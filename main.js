@@ -2219,11 +2219,11 @@ function selectRegionPoint(){
 	let selectedLevelId = +this.getAttribute('data-point-id');
 	if(gameLevels[selectedLevelId].unlocked/* && !gameLevels[selectedLevelId].currentPoint && !gameLevels[selectedLevelId].passed*/){
 	console.log('Выбранный уровень', gameLevels[selectedLevelId]);
-	gameState.currentLevel = gameState.currentLevel+1;
-	delete gameLevels[currentLevel].currentPoint;
-	gameLevels[currentLevel].passed=true;
+	delete gameLevels[gameState.currentLevel].currentPoint;
+	gameLevels[gameState.currentLevel].passed=true;
 	delete gameLevels[gameState.currentLevel+1].unlocked;
 	gameLevels[gameState.currentLevel+1].currentPoint = true;
+	gameState.currentLevel = gameState.currentLevel+1;
 	buildMapSections();
 	toggleRegionMap();
 	renderMap();
