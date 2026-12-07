@@ -2186,7 +2186,8 @@ crelRegMapPoint.style.border = '1px solid violet';
 				if(gameLevels[i].currentPoint){
 crelRegMapPoint.innerHTML+='<div style="color:yellow;">Current Point</div>';
 crelRegMapPoint.classList.add('region-point-current');
-		}  else if(gameLevels[i].passed){
+		}  
+		if(gameLevels[i].passed){
 crelRegMapPoint.innerHTML+='<div style="color:gray;">Passed</div>';
 		}
 		
@@ -2218,7 +2219,7 @@ crelRegMapPoint.innerHTML+='<div style="color:gray;">Passed</div>';
 
 function selectRegionPoint(){
 	let selectedLevelId = +this.getAttribute('data-point-id');
-	if(gameLevels[selectedLevelId].unlocked/* && !gameLevels[selectedLevelId].currentPoint && !gameLevels[selectedLevelId].passed*/){
+	if(gameLevels[selectedLevelId].unlocked && !gameLevels[selectedLevelId].currentPoint && !gameLevels[selectedLevelId].passed){
 	console.log('Выбранный уровень', gameLevels[selectedLevelId]);
 	delete gameLevels[gameState.currentLevel].currentPoint;
 	gameLevels[gameState.currentLevel].passed=true;
