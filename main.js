@@ -2188,6 +2188,7 @@ crelRegMapPoint.innerHTML+='<div style="color:yellow;">Current Point</div>';
 crelRegMapPoint.classList.add('region-point-current');
 		}  
 		if(gameLevels[i].passed){
+crelRegMapPoint.classList.add('region-point-passed');
 crelRegMapPoint.innerHTML+='<div style="color:gray;">Passed</div>';
 		}
 		
