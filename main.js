@@ -2196,7 +2196,7 @@ crelRegMapPoint.innerHTML+='<div style="color:gray;">Passed</div>';
 
 		if(gameLevels[i].unlocked){
 			crelRegMapPoint.classList.add('region-point-unlocked');
-			crelRegMapPoint.innerHTML+='<div style="color:#fff;">Unlocked</div>';
+			crelRegMapPoint.innerHTML+='<div style="color:#3077ff;">Unlocked</div>';
 		} else if(!gameLevels[i].gameStartingPoint && !gameLevels[i].unlocked && !gameLevels[i].passed && !gameLevels[i].currentPoint){
 			crelRegMapPoint.innerHTML+='<div style="color:gray;">Locked</div>';
 		}
