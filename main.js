@@ -2161,6 +2161,7 @@ function checkIfStageCleared(){
 
 
 function renderRegionMap(){
+	console.log('regions',gameLevels);
   if(document.getElementById('region-map')!=null){
     document.getElementById('region-map').remove();
   }
@@ -2185,6 +2186,8 @@ crelRegMapPoint.style.border = '1px solid violet';
 				if(gameLevels[i].currentPoint){
 crelRegMapPoint.innerHTML+='<div style="color:yellow;">Current Point</div>';
 crelRegMapPoint.classList.add('region-point-current');
+		}  else if(gameLevels[i].passed){
+crelRegMapPoint.innerHTML+='<div style="color:gray;">Passed</div>';
 		}
 		
 
@@ -2194,8 +2197,6 @@ crelRegMapPoint.classList.add('region-point-current');
 			crelRegMapPoint.innerHTML+='<div style="color:#fff;">Unlocked</div>';
 		} else if(!gameLevels[i].gameStartingPoint && !gameLevels[i].unlocked && !gameLevels[i].passed){
 			crelRegMapPoint.innerHTML+='<div style="color:gray;">Locked</div>';
-		} else if(gameLevels[i].passed){
-crelRegMapPoint.innerHTML+='<div style="color:gray;">Passed</div>';
 		}
 		crelRegMap.append(crelRegMapPoint);
 	}
