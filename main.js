@@ -373,8 +373,7 @@ let gameLevels = [
 	{
 	name:'Enter Point',
 	gameStartingPoint:true,
-	unlocked:true,
-	passed:true,
+	currentPoint:true,
 	top:135,
 	left:40,
 	},
@@ -2177,17 +2176,22 @@ function renderRegionMap(){
 		crelRegMapPoint.innerHTML='<div style="font-weight:700">'+i+'</div>';
 		crelRegMapPoint.append(gameLevels[i].name);
 		
-		if(gameLevels[i].gameStartingPoint){
+		/*if(gameLevels[i].gameStartingPoint){
 crelRegMapPoint.style.border = '1px solid yellow';
 		}
 		if(gameLevels[i].gameFinishingPoint){
 crelRegMapPoint.style.border = '1px solid violet';
+		}*/
+				if(gameLevels[i].currentPoint){
+crelRegMapPoint.innerHTML+='<div style="color:yellow;">Current Point</div>';
+crelRegMapPoint.classList.add('region-point-current');
 		}
-		if(!gameLevels[i].gameStartingPoint && !gameLevels[i].gameFinishingPoint){
-crelRegMapPoint.style.border = '1px solid white';
-		}
-		if(gameLevels[i].unlocked && !gameLevels[i].gameStartingPoint && !gameLevels[i].passed){
-			crelRegMapPoint.innerHTML+='<div style="color:yellow;">Unlocked</div>';
+		
+crelRegMapPoint.style.border = '1px solid gray';
+
+		if(gameLevels[i].unlocked){
+			crelRegMapPoint.classList.add('region-point-unlocked');
+			crelRegMapPoint.innerHTML+='<div style="color:#fff;">Unlocked</div>';
 		} else if(!gameLevels[i].gameStartingPoint && !gameLevels[i].unlocked && !gameLevels[i].passed){
 			crelRegMapPoint.innerHTML+='<div style="color:gray;">Locked</div>';
 		} else if(gameLevels[i].passed){
@@ -2212,10 +2216,14 @@ crelRegMapPoint.innerHTML+='<div style="color:gray;">Passed</div>';
 }
 
 function selectRegionPoint(){
-	let currentLevelId = +this.getAttribute('data-point-id');
-	if(gameLevels[currentLevelId].unlocked && !gameLevels[currentLevelId].gameStartingPoint && !gameLevels[currentLevelId].gameFinishingPoint){
-	console.log('Выбранный уровень', gameLevels[currentLevelId]);
+	let selectedLevelId = +this.getAttribute('data-point-id');
+	if(gameLevels[selectedLevelId].unlocked && !gameLevels[selectedLevelId].currentPoint && !gameLevels[selectedLevelId].passed){
+	console.log('Выбранный уровень', gameLevels[selectedLevelId]);
 	gameState.currentLevel = gameState.currentLevel+1;
+	delete gameLevels[currentLevel].currentPoint;
+	gameLevels[currentLevel].passed=true;
+	delete gameLevels[gameState.currentLevel+1].unlocked;
+	gameLevels[gameState.currentLevel+1].currentPoint = true;
 	buildMapSections();
 	toggleRegionMap();
 	renderMap();
