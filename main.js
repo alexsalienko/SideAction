@@ -374,8 +374,8 @@ let gameLevels = [
 	name:'Enter Point',
 	gameStartingPoint:true,
 	currentPoint:true,
-	top:135,
-	left:40,
+	top:350,
+	left:30,
 	},
 	{
 	name:'Forest',
@@ -384,8 +384,8 @@ let gameLevels = [
   weaponsRandMass:['machineGun','machineGun','machineGun'],// ['gun','machineGun','rifle','knife','machete','axe'],
 	newWeapons:['gun','machineGun'],
 	unlocked:true,
-	top:552,
-	left:166,
+	top:200,
+	left:185,
 	},
 	{
 	name:'Mines',
