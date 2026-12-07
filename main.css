@@ -608,7 +608,7 @@ border:1px solid #3077ff;
 border:1px solid yellow;
 }
 .region-point-passed{
-border:1px solid gray;
+border:1px solid #2a2a2a;
 }
 .region-map-point:hover{
 opacity:0.6;
