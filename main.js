@@ -390,7 +390,7 @@ let gameLevels = [
 	{
 	name:'Mines',
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
-  enemsRandMass: ['small','small-2'],
+  enemsRandMass: ['small'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:['rifle'],
 	top:450,
@@ -646,6 +646,7 @@ console.log('waveEnemsSet dirs and lefts: ',waveEnemsSet);
     crelEnemy.style.bottom = currentRoom.enems[i].bottom+'px';
     crelEnemy.style.left = currentRoom.enems[i].left+'px';
     crelEnemy.setAttribute('enemy-id',currentRoom.enems[i].id);
+	crelEnemy.innerHTML+= '<div class="enemy-name">'+currentRoom.enems[i].name+'</div>';
     domRoomWrapper.append(crelEnemy);
   }
 }
