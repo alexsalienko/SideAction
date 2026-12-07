@@ -93,6 +93,7 @@ border:1px solid yellow;
     aliign-items:center;
     justify-content:center;
     color:#fff;
+    text-align:center;
     font-size:14px;
   position:absolute;
 }
