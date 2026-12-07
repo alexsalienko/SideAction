@@ -603,6 +603,7 @@ border:1px solid #252d59;
 }
 .region-point-unlocked{
 border:1px solid #3077ff;
+box-shadow:inset 0 0 5px #3077ff;
 }
 .region-point-current{
 border:1px solid yellow;
