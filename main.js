@@ -2188,7 +2188,7 @@ crelRegMapPoint.style.border = '1px solid white';
 		}
 		if(gameLevels[i].unlocked && !gameLevels[i].gameStartingPoint && !gameLevels[i].passed){
 			crelRegMapPoint.innerHTML+='<div style="color:yellow;">Unlocked</div>';
-		} else if(!gameLevels[i].gameStartingPoint){
+		} else if(!gameLevels[i].gameStartingPoint && !gameLevels[i].unlocked && !gameLevels[i].passed){
 			crelRegMapPoint.innerHTML+='<div style="color:gray;">Locked</div>';
 		} else if(gameLevels[i].passed){
 crelRegMapPoint.innerHTML+='<div style="color:gray;">Passed</div>';
