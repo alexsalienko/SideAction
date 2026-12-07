@@ -88,6 +88,12 @@ border:1px solid yellow;
   border:1px solid white;
 }
 .enemy{
+    display:flex;
+    flex-direction:column;
+    aliign-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:14px;
   position:absolute;
 }
 
