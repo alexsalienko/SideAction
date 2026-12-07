@@ -393,8 +393,8 @@ let gameLevels = [
   enemsRandMass: ['small','small-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:['rifle'],
-	top:200,
-	left:235,
+	top:450,
+	left:315,
 	},
 	{
 	name:'Park',
