@@ -2223,7 +2223,6 @@ function selectRegionPoint(){
 	console.log('Выбранный уровень', gameLevels[selectedLevelId]);
 	delete gameLevels[gameState.currentLevel].currentPoint;
 	gameLevels[gameState.currentLevel].passed=true;
-	delete gameLevels[gameState.currentLevel+1].unlocked;
 	gameLevels[gameState.currentLevel+1].currentPoint = true;
 	gameState.currentLevel = gameState.currentLevel+1;
 	buildMapSections();
@@ -2265,7 +2264,6 @@ blinkSpeed = 0.1;
 }
 
 function unlockNextRegion() {
-	gameLevels[gameState.currentLevel].passed = true;
 	gameLevels[gameState.currentLevel+1].unlocked = true;
 	delete gameLevels[gameState.currentLevel].unlocked;
 	toggleMap();
