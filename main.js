@@ -2032,9 +2032,9 @@ function renderMap(){
     crelRow.innerHTML+=`
     <div>Col: `+i+` Point: `+r+`</div>
     <div>enemsCount: (`+singleCol[r].rules.enemsCount+`)</div>
-    <div>* Enems types *</div>
+    <div>* Enems *</div>
     <div class="point-enems-types">`+pointEnemsTypes+`</div>
-    <div>* Weapons types *</div>
+    <div>* Weapons *</div>
     <div class="point-weapons-types">`+pointWeaponsTypes+`</div>
     `;
     }
