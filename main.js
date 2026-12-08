@@ -1872,10 +1872,11 @@ let SinglePointObj = {
 		if(!SinglePointObj.startingPoint && !SinglePointObj.finishingPoint){
         let enemsCount = getRandomIntInclusive(gameSettings.roomEnMin,gameSettings.roomEnMax);
 		let ensDivider = Math.floor(enemsCount/2);
-        //define enems set
-        let ensTypesCount = getRandomIntInclusive(1,3);
+        //define enems types set
+		let ensRandCopyMass = gameLevels[gameState.currentLevel].enemsRandMass.slice();
+        let ensTypesCount = getRandomIntInclusive(1,ensRandCopyMass.length);
         let ensTypes = [];
-        let ensRandCopyMass = gameLevels[gameState.currentLevel].enemsRandMass.slice();
+        
         for(let i=0;i<ensTypesCount;i++){
         let oneEnemyTypeIndex = getRandomIntInclusive(0,ensRandCopyMass.length-1);
         let cuttedType = ensRandCopyMass[oneEnemyTypeIndex];
