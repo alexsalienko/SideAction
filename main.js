@@ -1874,6 +1874,7 @@ weaponsTypesCount = 3;
 		//console.log('weaponTypeMax'+weaponTypeMax);
         //let weaponsTypesCount = getRandomIntInclusive(1,weaponTypeMax);
 		console.log('single point starts----------------------------------------');
+		console.log('col:'+a+'row:'+c);
 		console.log('emenCount:'+enemsCount);
 		console.log('ensDivider',ensDivider);
 		console.log('weaponsTypesCount'+weaponsTypesCount);
