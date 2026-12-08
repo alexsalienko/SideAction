@@ -2072,7 +2072,7 @@ function toggleMap(){
 }
 
 function toggleRegionMap(){
-	console.log('toggleRegionMap executed');
+	//console.log('toggleRegionMap executed');
 	let rendMap = document.getElementById('region-map');
 	if(rendMap.classList.contains('map-visible')){
 		rendMap.classList.remove('map-visible');
@@ -2222,7 +2222,7 @@ crelRegMapPoint.innerHTML+='<div style="color:gray;">Passed</div>';
 function selectRegionPoint(){
 	let selectedLevelId = +this.getAttribute('data-point-id');
 	if(gameLevels[selectedLevelId].unlocked && !gameLevels[selectedLevelId].currentPoint && !gameLevels[selectedLevelId].passed){
-	console.log('Выбранный уровень', gameLevels[selectedLevelId]);
+	//console.log('Выбранный уровень', gameLevels[selectedLevelId]);
 	delete gameLevels[gameState.currentLevel].currentPoint;
 	gameLevels[gameState.currentLevel].passed=true;
 	gameLevels[gameState.currentLevel+1].currentPoint = true;
