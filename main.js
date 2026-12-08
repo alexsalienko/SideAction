@@ -1845,7 +1845,31 @@ gameState.mapPoints = [];
      //Одна колонка 
        let column = [];
         for(let c=0;c<section.rows;c++){
-        //один поинт начало
+        //один поинт начало -----------------------------
+let SinglePointObj = {
+            step:mapStep,
+          unlocked:false,
+          currentRow:c,
+};
+  if(a==0 && c==0){
+      //самая первая ячейка
+     SinglePointObj.current = true;
+    SinglePointObj.unlocked = true;
+    SinglePointObj.startingPoint = true;
+	console.log('Starting point----------------------------------------');
+		console.log('Col: '+a+'Point: '+c);
+    }
+    if(a==1 && b==0){
+      //вторая колонка
+      SinglePointObj.unlocked = true;
+    }
+    if(a+1==gameState.mapPointSections.length && b==0){
+      //самая последняя ячейка
+      SinglePointObj.finishingPoint = true;
+	console.log('Finishing point----------------------------------------');
+		console.log('Col: '+a+'Point: '+c);
+    }
+		if(!SinglePointObj.startingPoint && !SinglePointObj.finishingPoint){
         let enemsCount = getRandomIntInclusive(gameSettings.roomEnMin,gameSettings.roomEnMax);
 		let ensDivider = Math.floor(enemsCount/2);
         //define enems set
@@ -1934,26 +1958,8 @@ singleEnObj.drop = Object.assign({},dropsSource[weaponsTypes[0]]);
         }
           console.log('enemsObjects: ',enemsObjects);
           console.log('------------------------------single point ends');
-let SinglePointObj = {
-            step:mapStep,
-          unlocked:false,
-          currentRow:c,
-};
-  if(a==0 && c==0){
-      //самая первая ячейка
-     SinglePointObj.current = true;
-    SinglePointObj.unlocked = true;
-    SinglePointObj.startingPoint = true;
-    }
-    if(a==1 && b==0){
-      //вторая колонка
-      SinglePointObj.unlocked = true;
-    }
-    if(a+1==gameState.mapPointSections.length && b==0){
-      //самая последняя ячейка
-      SinglePointObj.finishingPoint = true;
-    }
-        if(!SinglePointObj.startingPoint && !SinglePointObj.finishingPoint){
+		
+        
         //build point 
           SinglePointObj.rules={
             enemsCount:enemsCount,
@@ -1965,7 +1971,7 @@ let SinglePointObj = {
 
           column.push(SinglePointObj);
         //console.log('column: ',column);
-          //один поинт конец
+          //один поинт конец ---------------------------------
         }
 
        
