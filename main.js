@@ -1974,7 +1974,7 @@ let SinglePointObj = {
      }//конец колонки
 
    }//конец секции
-  //console.log('gameState.mapPoints: ',gameState.mapPoints);
+  console.log('gameState.mapPoints: ',gameState.mapPoints);
 }
 
 function renderMap(){
