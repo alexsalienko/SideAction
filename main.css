@@ -473,7 +473,8 @@ z-index:9;
 }
 .map-row{
   width:150px;
-  height:200px;
+ /* height:200px;*/
+padding:15px;
   border:1px solid #928c8c;
 }
 #map .map-row.unlocked{
