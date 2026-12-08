@@ -2032,9 +2032,9 @@ function renderMap(){
     crelRow.innerHTML+=`
     <div>Col: `+i+` Point: `+r+`</div>
     <div>enemsCount: (`+singleCol[r].rules.enemsCount+`)</div>
-    <!--div>Enemyes types:</div-->
+    <div>* Enems types *</div>
     <div class="point-enems-types">`+pointEnemsTypes+`</div>
-    <!--div>Weapons types:</div-->
+    <div>* Weapons types *</div>
     <div class="point-weapons-types">`+pointWeaponsTypes+`</div>
     `;
     }
@@ -2162,7 +2162,7 @@ function checkIfStageCleared(){
 
 
 function renderRegionMap(){
-	console.log('regions',gameLevels);
+	//console.log('regions',gameLevels);
   if(document.getElementById('region-map')!=null){
     document.getElementById('region-map').remove();
   }
