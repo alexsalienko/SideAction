@@ -391,7 +391,7 @@ let gameLevels = [
 	name:'Mines',
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['small'],
-  weaponsRandMass: ['gun']//['gun','machineGun','rifle','knife','machete','axe'],['machineGun','machineGun','machineGun']
+  weaponsRandMass: ['gun'],//['gun','machineGun','rifle','knife','machete','axe'],['machineGun','machineGun','machineGun']
 		newWeapons:['rifle'],
 	top:450,
 	left:315,
