@@ -367,6 +367,8 @@ gameState = {
   mapPoints:[],
   currentMapPointCol:0,
   currentMapPointRow:0,
+totalEnemsKilled:0,
+totalAttacksDone:0,
 }
 
 let gameLevels = [
@@ -1793,11 +1795,11 @@ crelGameFinishedScreen.id = 'game-finished-screen';
 crelGameFinishedScreen.innerHTML = 
 `<div class="game-finished-title">Game Finished Succesfull</div>
 <div class="game-finished-stats">
-	<div class="game-finished-stats__item">Total Points Earned:</div>
-	<div class="game-finished-stats__item">Total Emenies Killed:</div>
-	<div class="game-finished-stats__item">Total attacks done:</div>
-	<div class="game-finished-stats__item">Total shots fired:</div>
-	<div class="game-finished-stats__item">Total hits done:</div>
+	<div class="game-finished-stats__item">Total Points Earned: ${gameState.playerPoints}</div>
+	<div class="game-finished-stats__item">Total Emenies Killed:  ${gameState.totalEnemsKilled}</div>
+	<div class="game-finished-stats__item">Total attacks done: ${gameState.totalAttacksDone}   Total presigion; 0%</div>
+	<div class="game-finished-stats__item">Total shots fired:   Shots presigion: 0%</div>
+	<div class="game-finished-stats__item">Total hits done:  Hits presigion 0%</div>
 	<div class="game-finished-stats__item">Total Room NoHarm Passed:</div>
 </div>
 `;
