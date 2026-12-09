@@ -1916,15 +1916,18 @@ weaponsTypesCount = 2;
 		} else if (weaponTypeSpace>2) {
 weaponsTypesCount = 3;
 		}
-		//console.log('weaponTypeMax'+weaponTypeMax);
-        //let weaponsTypesCount = getRandomIntInclusive(1,weaponTypeMax);
+let weaponsRandCopyMass = gameLevels[gameState.currentLevel].weaponsRandMass.slice();
+			//если типов получается больше чем элементов в массиве этого региона
+			if(weaponsTypesCount>weaponsRandCopyMass.length){
+weaponsTypesCount=weaponsRandCopyMass.length;
+			}
 		console.log('single point starts----------------------------------------');
 		console.log('Col: '+a+'Point: '+c);
 		console.log('emenCount:'+enemsCount);
 		console.log('ensDivider',ensDivider);
 		console.log('weaponsTypesCount'+weaponsTypesCount);
         let weaponsTypes = [];
-        let weaponsRandCopyMass = gameLevels[gameState.currentLevel].weaponsRandMass.slice();
+        
         for(let i=0;i<weaponsTypesCount;i++){
         let oneWeaponTypeIndex = getRandomIntInclusive(0,weaponsRandCopyMass.length-1);
         let cuttedType = weaponsRandCopyMass[oneWeaponTypeIndex];
