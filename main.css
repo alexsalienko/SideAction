@@ -643,3 +643,28 @@ opacity:0.6;
     background:red;
     border-radius:100px;
 }
+
+.game-finished-screen{
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+border:1px solid #fff;
+position:absolute;
+top:0;
+left:0;
+right:0;
+bottom:0;
+z-index:9;
+}
+.game-finished-title{
+font-size:30px;
+font-weight:700;
+color:green;
+margin-bottom:40px;
+}
+.game-finished-stats{
+display:flex;
+flex-direction:column;
+gap:20px 0;
+}
