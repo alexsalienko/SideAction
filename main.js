@@ -1788,7 +1788,7 @@ function renderGameFinishedScreen(){
     document.getElementById('game-finished-screen').remove();
   }
 let crelGameFinishedScreen = document.createElement('div');
-crelGameFinishedScreen.className = 'gameF-finished-screen';
+crelGameFinishedScreen.className = 'game-finished-screen';
 crelGameFinishedScreen.id = 'game-finished-screen';
 crelGameFinishedScreen.innerHTML = 
 `<div class="game-finished-title">Game Finished Succesfull</div>
