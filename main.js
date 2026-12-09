@@ -65,7 +65,7 @@ weaponsSource = {
     hitWidth:20,
     hitHeight:20,
     hitBottom:10,
-    damage:2,
+    damage:1000,//2,
     speed:8,
     pushDistance:3,
     pushSpeed:1,
@@ -80,7 +80,7 @@ weaponsSource = {
     hitWidth:50,
     hitHeight:20,
     hitBottom:10,
-    damage:5,
+    damage:1000,//5,
     speed:8,
     pushDistance:10,
     pushSpeed:2,
@@ -97,7 +97,7 @@ weaponsSource = {
     hitWidth:80,
     hitHeight:40,
     hitBottom:30,
-    damage:15,
+    damage:1000,//15,
     speed:24,
     pushDistance:50,
     pushSpeed:10,
@@ -114,7 +114,7 @@ weaponsSource = {
     hitWidth:120,
     hitHeight:30,
     hitBottom:20,
-    damage:10,
+    damage:1000,//10,
     speed:14,
     pushDistance:20,
     pushSpeed:2,
@@ -128,7 +128,7 @@ weaponsSource = {
   gun:{
     type:'ranged',
     name:'gun',
-    damage:5,
+    damage:1000,//5,
     singleShotDelay:30,
     pushDistance:15,
     pushSpeed:2,
@@ -151,7 +151,7 @@ weaponsSource = {
   rifle:{
     type:'ranged',
     name:'rifle',
-    damage:10,
+    damage:1000,//10,
     singleShotDelay:20,
     pushDistance:60,
     pushSpeed:15,
@@ -176,7 +176,7 @@ weaponsSource = {
   machineGun:{
     type:'ranged',
     name:'machineGun',
-    damage:10,
+    damage:1000,//10,
     singleShotDelay:5,
     pushDistance:25,
     pushSpeed:5,
@@ -396,7 +396,7 @@ let gameLevels = [
 	top:450,
 	left:315,
 	},
-	{
+	/*{
 	name:'Park',
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['medium-2'],
@@ -422,7 +422,7 @@ let gameLevels = [
 		newWeapons:['axe'],
 		top:100,
 	left:700,
-	},
+	},*/
 	{
 	name:'Exit Point',
 	gameFinishingPoint:true,
