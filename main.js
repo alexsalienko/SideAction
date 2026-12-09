@@ -1787,6 +1787,8 @@ function updateWeaponBar(){
   }
 
 function renderGameFinishedScreen(){
+	let selectedLevelId = +this.getAttribute('data-point-id');
+	if(gameLevels[selectedLevelId].unlocked){
   if(document.getElementById('game-finished-screen')!=null){
     document.getElementById('game-finished-screen').remove();
   }
@@ -1805,6 +1807,7 @@ crelGameFinishedScreen.innerHTML =
 </div>
 `;
 domScene.append(crelGameFinishedScreen);
+	}
 }
 
 function buildMapSections(){
