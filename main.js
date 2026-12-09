@@ -391,7 +391,7 @@ let gameLevels = [
 	name:'Mines',
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['small'],
-  weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
+  weaponsRandMass: ['gun']//['gun','machineGun','rifle','knife','machete','axe'],['machineGun','machineGun','machineGun']
 		newWeapons:['rifle'],
 	top:450,
 	left:315,
@@ -1784,11 +1784,22 @@ function updateWeaponBar(){
   }
 
 function renderGameFinishedScreen(){
+  if(document.getElementById('game-finished-screen')!=null){
+    document.getElementById('game-finished-screen').remove();
+  }
 let crelGameFinishedScreen = document.createElement('div');
 crelGameFinishedScreen.className = 'gameF-finished-screen';
-crelGameFinishedScreen.id = 'gameF-finished-screen';
+crelGameFinishedScreen.id = 'game-finished-screen';
 crelGameFinishedScreen.innerHTML = 
-`<div class="game">Game Finished Succesfull</div>
+`<div class="game-finished-title">Game Finished Succesfull</div>
+<div class="game-finished-stats">
+	<div class="game-finished-stats__item">Total Points Earned:</div>
+	<div class="game-finished-stats__item">Total Emenies Killed:</div>
+	<div class="game-finished-stats__item">Total attacks done:</div>
+	<div class="game-finished-stats__item">Total shots fired:</div>
+	<div class="game-finished-stats__item">Total hits done:</div>
+	<div class="game-finished-stats__item">Total Room NoHarm Passed:</div>
+</div>
 `;
 domScene.append(crelGameFinishedScreen);
 }
