@@ -2223,7 +2223,12 @@ crelRegMapPoint.innerHTML+='<div style="color:gray;">Passed</div>';
 	domScene.append(crelRegMap);
 	let pointsCollection = document.getElementsByClassName('region-map-point');
 	for(let i=0;i<pointsCollection.length;i++){
+	if(!gameLevels[i].gameStartingPoint && !gameLevels[i].gameFinishingPoint) {
 	pointsCollection[i].onclick = selectRegionPoint;
+	}
+	if(gameLevels[i].gameFinishingPoint) {
+	pointsCollection[i].onclick = renderGameFinishedScreen;
+	}		
 	}
 }
 
