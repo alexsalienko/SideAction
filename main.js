@@ -383,8 +383,8 @@ let gameLevels = [
 	name:'Forest',
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['small','small-2','medium','medium-2','big','big-2'],
-  weaponsRandMass:['machineGun','machineGun','machineGun'],// ['gun','machineGun','rifle','knife','machete','axe'],
-	newWeapons:['gun','machineGun'],
+  weaponsRandMass:['machineGun'],// ['gun','machineGun','rifle','knife','machete','axe'],
+	newWeapons:[],
 	unlocked:true,
 	top:200,
 	left:185,
@@ -394,7 +394,7 @@ let gameLevels = [
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['small'],
   weaponsRandMass: ['gun'],//['gun','machineGun','rifle','knife','machete','axe'],['machineGun','machineGun','machineGun']
-		newWeapons:['rifle'],
+		newWeapons:[],
 	top:450,
 	left:315,
 	},
@@ -403,7 +403,7 @@ let gameLevels = [
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['medium-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
-		newWeapons:['machete'],
+		newWeapons:[],
 		top:70,
 	left:400,
 	},
@@ -412,7 +412,7 @@ let gameLevels = [
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['big-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
-		newWeapons:['knife'],
+		newWeapons:[],
 	top:450,
 	left:600,
 	},
@@ -421,7 +421,7 @@ let gameLevels = [
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['big'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
-		newWeapons:['axe'],
+		newWeapons:[],
 		top:100,
 	left:700,
 	},*/
@@ -1172,6 +1172,7 @@ if(currentRoom.hero.weapon.durability){
     document.querySelector('[enemy-id="'+singleEn.id+'"]').remove();
     singleEn.dead = true;
     currentRoom.enemsKilled++;
+	gameState.totalEnemsKilled++;
     document.getElementById('current-ens-killed').innerHTML=currentRoom.enemsKilled;
     //enemy-drop-start
 	if(singleEn.drop){
