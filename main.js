@@ -25,7 +25,7 @@ gameSettings = {
   `,
   maxEnemsOnSide:4,
   roomEnMin:12,
-  roomEnMax:12,
+  roomEnMax:42,
   waveEnemsMin:4,
   waveEnemsMax:8,
   dropsVanishTime:150,
@@ -1784,7 +1784,13 @@ function updateWeaponBar(){
   }
 
 function renderGameFinishedScreen(){
-
+let crelGameFinishedScreen = document.createElement('div');
+crelGameFinishedScreen.className = 'gameF-finished-screen';
+crelGameFinishedScreen.id = 'gameF-finished-screen';
+crelGameFinishedScreen.innerHTML = 
+`<div class="game">Game Finished Succesfull</div>
+`;
+domScene.append(crelGameFinishedScreen);
 }
 
 function buildMapSections(){
