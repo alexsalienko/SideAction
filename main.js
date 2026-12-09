@@ -1897,7 +1897,7 @@ let SinglePointObj = {
 		let ensDivider = Math.floor(enemsCount/2);
         //define enems types set
 		let ensRandCopyMass = gameLevels[gameState.currentLevel].enemsRandMass.slice();
-        let ensTypesCount = getRandomIntInclusive(1,ensRandCopyMass.length);
+        let ensTypesCount = getRandomIntInclusive(1,enemsCount);
         let ensTypes = [];
         
         for(let i=0;i<ensTypesCount;i++){
