@@ -24,6 +24,7 @@ gameSettings = {
   <div style="opacity:0.9;left:5px;top:10px;" data-speed="3" class="blood-box"></div>
   `,
   maxEnemsOnSide:4,
+  maxRoomEnemsTypes:6,
   roomEnMin:2,
   roomEnMax:2,
   waveEnemsMin:4,
@@ -1897,7 +1898,13 @@ let SinglePointObj = {
 		let ensDivider = Math.floor(enemsCount/2);
         //define enems types set
 		let ensRandCopyMass = gameLevels[gameState.currentLevel].enemsRandMass.slice();
-        let ensTypesCount = getRandomIntInclusive(1,enemsCount);
+		let maxTypesLimit;
+		if(enemsCount<gameSettngs.maxRoomEnemsTypes){
+		maxTypesLimit = enemsCount;
+		} else {
+maxTypesLimit = gameSettings.maxRoomEnemsTypes;
+		}
+        let ensTypesCount = getRandomIntInclusive(1,maxTypesLimit);
         let ensTypes = [];
         
         for(let i=0;i<ensTypesCount;i++){
