@@ -1899,7 +1899,7 @@ let SinglePointObj = {
         //define enems types set
 		let ensRandCopyMass = gameLevels[gameState.currentLevel].enemsRandMass.slice();
 		let maxTypesLimit;
-		if(enemsCount<gameSettngs.maxRoomEnemsTypes){
+		if(enemsCount<gameSettings.maxRoomEnemsTypes){
 		maxTypesLimit = enemsCount;
 		} else {
 maxTypesLimit = gameSettings.maxRoomEnemsTypes;
