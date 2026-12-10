@@ -1912,7 +1912,10 @@ let SinglePointObj = {
 		let weaponTypeSpace =  Math.floor(ensDivider/weaponContainsEnemGap);
 		let weaponTypeMax;
 		let weaponsTypesCount;
-		if(weaponTypeSpace==1){
+		if(weaponTypeSpace<1){
+weaponsTypesCount =1;
+		}
+		else if(weaponTypeSpace==1){
 weaponsTypesCount = 1;
 		} else if(weaponTypeSpace==2) {
 weaponsTypesCount = 2;
@@ -1946,6 +1949,7 @@ weaponsTypesCount=weaponsRandCopyMass.length;
 		let weaponGapCounter = 1;
 		let wTypeOrderIndex = 0;
         for(let i=0;i<enemsCount;i++){
+			//single enemy starts
           let enType;
           if(ensTypesCount==1){
             enType = ensTypes[0];
@@ -1954,7 +1958,7 @@ weaponsTypesCount=weaponsRandCopyMass.length;
           }
           singleEnObj = Object.assign({}, enemsSource[enType]);
 		if(i<ensDivider){
-		if(weaponGapCounter==weaponContainsEnemGap){
+		if(weaponGapCounter==weaponContainsEnemGap && weaponTypeSpace==1 || weaponGapCounter==weaponContainsEnemGap && weaponTypeSpace>1){
 		//weapon insert starts
 weaponGapCounter = 0;
 			if(weaponsTypes.length>1) {
@@ -1982,7 +1986,13 @@ singleEnObj.drop = Object.assign({},dropsSource[weaponsTypes[0]]);
 		}
           enemsObjects.push(singleEnObj);
 		weaponGapCounter++;
+		//single enemy ends
         }
+		//Если enems меньше чем weapon gap просто инсерт 1 раз в рандомного enemy
+		if(weaponTypeSpace<1){
+			let randEnIndex = getRandomIntInclusive(0, enemsObjects.length-1);
+			enemsObjects[randEnIndex].drop = Object.assign({},dropsSource[weaponsTypes[0]]);
+		}
           console.log('enemsObjects: ',enemsObjects);
           console.log('------------------------------single point ends');
 		
