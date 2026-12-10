@@ -1898,10 +1898,10 @@ let SinglePointObj = {
         //define enems types set
 		let ensRandCopyMass = gameLevels[gameState.currentLevel].enemsRandMass.slice();
 		let maxTypes;
-		if(enemscount>ensRandCopyMass.length){
+		if(enemsСount>ensRandCopyMass.length){
 maxTypes = ensRandCopyMass.length;
-		} else if(enemscount<ensRandCopyMass.length) {
-maxTypes = enemscount;
+		} else if(enemsСount<ensRandCopyMass.length) {
+maxTypes = enemsCount;
 		}
         let ensTypesCount = getRandomIntInclusive(1,maxTypes);
         let ensTypes = [];
