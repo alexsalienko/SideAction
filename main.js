@@ -214,7 +214,7 @@ enemsSource = {
     attackSpeed:10,
   },
   'small-2':{
-    name:'small',
+    name:'small-2',
 	outerBoxWidth: 50,
 	outerBoxHeight: 100,
     damage:5,
@@ -398,7 +398,7 @@ let gameLevels = [
 	top:450,
 	left:315,
 	},
-	/*{
+	{
 	name:'Park',
 	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['medium-2'],
@@ -424,7 +424,7 @@ let gameLevels = [
 		newWeapons:[],
 		top:100,
 	left:700,
-	},*/
+	},
 	{
 	name:'Exit Point',
 	gameFinishingPoint:true,
