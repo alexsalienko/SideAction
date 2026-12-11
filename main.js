@@ -866,7 +866,7 @@ let floatDownCollection = document.querySelectorAll('[float-down]');
   }
 }
 
-function objectTimersChange(){
+function inRoomTimers(){
 
     currentRoom.frameNumber++;
   
@@ -2343,7 +2343,7 @@ function frameBuilder() {
 if(!gameState.gamePaused){
 heroWalking();
 heroAttacks();
-objectTimersChange();
+inRoomTimers();
 moveProjectiles();
 projectilesCollision();
 moveEnemies();
