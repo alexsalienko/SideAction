@@ -1775,12 +1775,12 @@ function updateWeaponBar(){
 
   function pauseGame(){
 	if(!gameState.gamePaused){
-    clearInterval(nIntervId);
+    //clearInterval(nIntervId);
 	gameState.gamePaused = true;
 	console.log('pause set');
   } else {
-    clearInterval(nIntervId);
-    nIntervId = setInterval(frameBuilder,35/*16.7*/);
+    //clearInterval(nIntervId);
+    //nIntervId = setInterval(frameBuilder,35/*16.7*/);
 	gameState.gamePaused = false;
 	console.log('run/unpause set');
   }
@@ -2333,6 +2333,7 @@ sceneRender();
 renderTotalPoints();
 renderRegionMap();
 function frameBuilder() {
+if(!gameState.gamePaused){
 heroWalking();
 heroAttacks();
 objectTimersChange();
@@ -2340,6 +2341,7 @@ moveProjectiles();
 projectilesCollision();
 moveEnemies();
 dropsCollision();
+}
 }
 
 //renderMap();
