@@ -2125,7 +2125,10 @@ function toggleMap(){
 	pauseGame();
 }
 
-function toggleRegionMap(){
+function toggleRegionMap(doPause=false){
+	if(doPause){
+		pauseGame();
+	}
 	//console.log('toggleRegionMap executed');
 	let rendMap = document.getElementById('region-map');
 	if(rendMap.classList.contains('map-visible')){
