@@ -1506,6 +1506,10 @@ function keydown(e) {
 		//M | Toggle Map
     toggleMap();
 	}
+	if (e.keyCode == 78) {
+		//N | Toggle Region Map
+    toggleRegionMap();
+	}
 	if (e.keyCode == 80) {
 	//P | pause
 	pauseGame();
