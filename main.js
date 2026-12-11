@@ -1508,7 +1508,7 @@ function keydown(e) {
 	}
 	if (e.keyCode == 78) {
 		//N | Toggle Region Map
-    toggleRegionMap();
+    toggleRegionMap(doPause=true);
 	}
 	if (e.keyCode == 80) {
 	//P | pause
