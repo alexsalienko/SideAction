@@ -594,7 +594,7 @@ left:0;
 right:0;
 bottom:0;
 border:1px solid violet;
-background:#000;
+background:rgba(0,0,0,0.5);
 z-index:9;
 }
 .region-map-point{
