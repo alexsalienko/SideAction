@@ -2302,6 +2302,9 @@ let blinkingCollection = document.querySelectorAll('[blinking]');
 
 for(let i=0;i<blinkingCollection.length;i++){
 	let singleBlinks = blinkingCollection[i];
+	//single elment starts
+	let isInRoom = Boolean(singleBlinks.closest('#room-wrapper'));
+	if(isInRoom && !gameState.gamePaused || !isInRoom){
 	//define speed
 	let blinkSpeed;
 	if(singleBlinks.getAttribute('blinking')){
@@ -2324,6 +2327,8 @@ blinkSpeed = 0.1;
 		singleBlinks.style.opacity = +singleBlinks.style.opacity+blinkSpeed;
 	}
 }
+	//single element ends
+}
 	
 }
 
@@ -2340,7 +2345,6 @@ sceneRender();
 renderTotalPoints();
 renderRegionMap();
 function frameBuilder() {
-if(!gameState.gamePaused){
 heroWalking();
 heroAttacks();
 inRoomTimers();
@@ -2348,7 +2352,6 @@ moveProjectiles();
 projectilesCollision();
 moveEnemies();
 dropsCollision();
-}
 }
 
 //renderMap();
