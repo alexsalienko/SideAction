@@ -865,34 +865,24 @@ let floatDownCollection = document.querySelectorAll('[float-down]');
       }
   }
 }
-
-function inRoomTimers(){
-
-    currentRoom.frameNumber++;
-  
-  if(currentRoom.hero.singleShotDelay>0){
-    currentRoom.hero.singleShotDelay--;
-  }
-fadeOut();
+function globalTimers(){
+	fadeOut();
 fadeIn();
 floatTop();
 floatDown();
 
 blinking();
+}
+function inRoomTimers(){
+if(!gameState.gamePaused){
+    currentRoom.frameNumber++;
+  
+  if(currentRoom.hero.singleShotDelay>0){
+    currentRoom.hero.singleShotDelay--;
+  }
+
 	
-//Fade Out
- /* let fadeOutCollection = document.querySelectorAll('[fade-out]');
-  for (let i=0;i<fadeOutCollection.length;i++) {
-   let fade = +fadeOutCollection[i].getAttribute('fade-out');
-    if(fade>0){
-  fade--;
-  fadeOutCollection[i].setAttribute('fade-out',fade);
-  fadeOutCollection[i].style.opacity = +fadeOutCollection[i].style.opacity-0.1;
-      } else if(fade<1){
-      fadeOutCollection[i].remove();
-      }
-  } */
-//Fade In
+
 
 rollMelee();
   
@@ -1045,6 +1035,7 @@ if(allFaded){
       }
     }
   }
+}
 }
 }// timers ends
 
@@ -2348,6 +2339,7 @@ function frameBuilder() {
 heroWalking();
 heroAttacks();
 inRoomTimers();
+globalTimers();
 moveProjectiles();
 projectilesCollision();
 moveEnemies();
