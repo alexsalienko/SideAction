@@ -875,6 +875,14 @@ blinking();
 }
 function inRoomTimers(){
 if(!gameState.gamePaused){
+
+heroWalking();
+heroAttacks();
+moveProjectiles();
+projectilesCollision();
+moveEnemies();
+dropsCollision();
+	
     currentRoom.frameNumber++;
   
   if(currentRoom.hero.singleShotDelay>0){
@@ -2336,14 +2344,8 @@ sceneRender();
 renderTotalPoints();
 renderRegionMap();
 function frameBuilder() {
-heroWalking();
-heroAttacks();
 inRoomTimers();
 globalTimers();
-moveProjectiles();
-projectilesCollision();
-moveEnemies();
-dropsCollision();
 }
 
 //renderMap();
