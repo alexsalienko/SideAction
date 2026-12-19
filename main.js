@@ -2337,7 +2337,7 @@ function unlockNextRegion() {
 	gameLevels[gameState.currentLevel+1].unlocked = true;
 	delete gameLevels[gameState.currentLevel].unlocked;
 	toggleMap();
-	renderRegionMap();
+	
 	toggleRegionMap();
 }
 
