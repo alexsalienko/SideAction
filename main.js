@@ -2130,7 +2130,7 @@ function toggleRegionMap(doPause=false){
 	}
 	//console.log('toggleRegionMap executed');
 	let rendMap = document.getElementById('region-map');
-	if(rendMap.classList.contains('map-visible')){
+	if(document.getElementById('region-map')!=null && rendMap.classList.contains('map-visible')){
 		rendMap.classList.remove('map-visible');
 		rendMap.classList.add('map-hidden');
 	} else if (rendMap.classList.contains('map-hidden') || document.getElementById('region-map')==null) {
