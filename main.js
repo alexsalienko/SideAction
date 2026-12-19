@@ -2130,10 +2130,10 @@ function toggleRegionMap(doPause=false){
 	}
 	//console.log('toggleRegionMap executed');
 	let rendMap = document.getElementById('region-map');
-	if(document.getElementById('region-map')!=null && rendMap.classList.contains('map-visible')){
+	if(rendMap!=null && rendMap.classList.contains('map-visible')){
 		rendMap.classList.remove('map-visible');
 		rendMap.classList.add('map-hidden');
-	} else if (rendMap.classList.contains('map-hidden') || document.getElementById('region-map')==null) {
+	} else if (rendMap!=null && rendMap.classList.contains('map-hidden') || document.getElementById('region-map')==null) {
 		renderRegionMap();
 		rendMap.classList.remove('map-hidden');
 		rendMap.classList.add('map-visible');
