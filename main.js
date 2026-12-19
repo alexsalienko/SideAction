@@ -2288,6 +2288,7 @@ function selectRegionPoint(){
 	delete gameLevels[gameState.currentLevel].currentPoint;
 	gameLevels[gameState.currentLevel].passed=true;
 	gameLevels[gameState.currentLevel+1].currentPoint = true;
+	delete gameLevels[gameState.currentLevel+1].unlocked;
 	gameState.currentLevel = gameState.currentLevel+1;
 	buildMapSections();
 	toggleRegionMap();
