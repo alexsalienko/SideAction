@@ -2133,7 +2133,7 @@ function toggleRegionMap(doPause=false){
 	if(rendMap.classList.contains('map-visible')){
 		rendMap.classList.remove('map-visible');
 		rendMap.classList.add('map-hidden');
-	} else if (rendMap.classList.contains('map-hidden')) {
+	} else if (rendMap.classList.contains('map-hidden') || document.getElementById('region-map')==null) {
 		renderRegionMap();
 		rendMap.classList.remove('map-hidden');
 		rendMap.classList.add('map-visible');
@@ -2344,7 +2344,7 @@ function unlockNextRegion() {
 //functions starting with init	
 sceneRender();
 renderTotalPoints();
-renderRegionMap();
+toggleRegionMap();
 function frameBuilder() {
 inRoomTimers();
 globalTimers();
