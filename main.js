@@ -2135,8 +2135,6 @@ function toggleRegionMap(doPause=false){
 		rendMap.classList.add('map-hidden');
 	} else if (rendMap!=null && rendMap.classList.contains('map-hidden') || document.getElementById('region-map')==null) {
 		renderRegionMap();
-		rendMap.classList.remove('map-hidden');
-		rendMap.classList.add('map-visible');
 	}
 }
 
