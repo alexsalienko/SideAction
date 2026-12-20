@@ -2170,6 +2170,7 @@ pointSelectsCollection[i].onclick=unlockNextRegion;
 		createAndRenderRoom();
 		toggleMap();
 		renderMap();
+	  console.log('map-points-selected',gameState.mapPoints);
   }
 function checkAndUnlockPoints(){
 			//Определение текущей и следующей колонки
