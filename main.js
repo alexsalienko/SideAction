@@ -1862,6 +1862,8 @@ colsQuant = 0;
 
 function buildMapPoints(){
 gameState.mapPoints = [];
+gameState.currentMapPointCol = 0;
+gameState.currentMapPointRow = 0;
   let mapStep = 0;
    for(let a=0;a<gameState.mapPointSections.length;a++){
       //Одна секция
