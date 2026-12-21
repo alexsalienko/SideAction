@@ -354,6 +354,15 @@ dropsSource = {
     width:30,
     height:80,
   },
+  concentration:{
+    type:'consumable',
+    name:'Concentration',
+	literal: 'C',
+    power:2,
+    color:'yellow',
+    width:30,
+    height:80,
+  },
    diamond:{
     type:'jewerly',
     name:'D',
@@ -410,7 +419,7 @@ let gameLevels = [
 	},
 	{
 	name:'Forest',
-	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
+	dropsRandMass: ['healt','concentration','speedUp','powerUp','armorUp','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['small','small-2','medium','medium-2','big','big-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],
 	newWeapons:[],
@@ -420,7 +429,7 @@ let gameLevels = [
 	},
 	{
 	name:'Mines',
-	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
+	dropsRandMass: ['healt','concentration','speedUp','powerUp','armorUp','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['small'],
   weaponsRandMass: ['gun'],//['gun','machineGun','rifle','knife','machete','axe'],['machineGun','machineGun','machineGun']
 		newWeapons:[],
@@ -429,7 +438,7 @@ let gameLevels = [
 	},
 	{
 	name:'Park',
-	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
+	dropsRandMass: ['healt','concentration','speedUp','powerUp','armorUp','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['medium-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:[],
@@ -438,7 +447,7 @@ let gameLevels = [
 	},
 	{
 	name:'Basement',
-	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
+	dropsRandMass: ['healt','concentration','speedUp','powerUp','armorUp','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['big-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:[],
@@ -447,7 +456,7 @@ let gameLevels = [
 	},
 	{
 	name:'Laboratory',
-	dropsRandMass: ['healt','diamond','necklace','brilliant','coin'],
+	dropsRandMass: ['healt','concentration','speedUp','powerUp','armorUp','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['big'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],//['machineGun','machineGun','machineGun']
 		newWeapons:[],
