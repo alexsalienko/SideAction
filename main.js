@@ -55,6 +55,7 @@ heroSource = {
   crouchHeight:120,
   backStep:10,
   weaponsSet: [],
+  consumables: [],
   alive:true,
 }
 
@@ -318,7 +319,7 @@ dropsSource = {
     height:41,
   },
   healt:{
-    type:'health',
+    type:'consumable',
     name:'H',
     power:100,
     color:'red',
