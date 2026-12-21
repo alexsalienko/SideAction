@@ -1789,10 +1789,11 @@ function updateWeaponBar(){
       }
     }
 	if(currentRoom.hero.consumables.length){
+		//if consumables
  crelWeaponSelectWrap.innerHTML+= `
-<div style="top:600px;" class="inventory-type-title">Consumables</div>
+<div style="position:absolute;top:600px;" class="inventory-type-title">Consumables</div>
 	`;
-	}
+	}//end if consumables
     domRoomWrapper.append(crelWeaponSelectWrap);
   }
   }
