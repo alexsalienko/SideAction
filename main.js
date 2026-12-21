@@ -1756,7 +1756,7 @@ function updateWeaponBar(){
     crelWeaponSelectWrap.innerHTML+= `
 <div class="inventory-type-title">Weapons</div>
 	`;
-    let cellStartLeft=15;
+    let cellStartLeft=55;
     let cellStartTop=15;
     let cellNumber = 1;
     for(let i=0;i<currentRoom.hero.weaponsSet.length;i++){
