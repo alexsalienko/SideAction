@@ -24,8 +24,8 @@ gameSettings = {
   <div style="opacity:0.9;left:5px;top:10px;" data-speed="3" class="blood-box"></div>
   `,
   maxEnemsOnSide:4,
-  roomEnMin:2,
-  roomEnMax:2,
+  roomEnMin:6,
+  roomEnMax:24,
   waveEnemsMin:4,
   waveEnemsMax:8,
   dropsVanishTime:150,
@@ -1426,12 +1426,17 @@ function dropsCollision(){
 
 function dropPickingResult(i){
   let singleDrop = currentRoom.drops[i];
-  if(singleDrop.type=='health'){
-    currentRoom.hero.health+=singleDrop.power;
+  if(singleDrop.type=='consumable'){
+    /* Готовый код лечения
+	currentRoom.hero.health+=singleDrop.power;
     if(currentRoom.hero.health>currentRoom.hero.maxHealth){
       currentRoom.hero.health=currentRoom.hero.maxHealth;
-    }
-    updateHealthBar();
+	  updateHealthBar();
+    }*/
+let pickedConsumObj = Object.assign({}, dropsSource[singleDrop.name]);
+currentRoom.hero.consumables.push(pickedConsumObj);
+
+	  
   } else if (singleDrop.type=='jewerly'){
     currentRoom.levelPoints+=singleDrop.points;
 	gameState.playerPoints+=singleDrop.points;
@@ -1748,7 +1753,9 @@ function updateWeaponBar(){
     pauseGame();
     let crelWeaponSelectWrap = document.createElement('div');
     crelWeaponSelectWrap.id = "weapon-select-box";
-    
+    crelWeaponSelectWrap.innerHTML+= `
+<div class="inventory-type-title">Weapons</div>
+	`;
     let cellStartLeft=15;
     let cellStartTop=15;
     let cellNumber = 1;
