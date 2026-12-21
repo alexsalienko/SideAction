@@ -1757,7 +1757,7 @@ function updateWeaponBar(){
 <div class="inventory-type-title">Weapons</div>
 	`;
     let cellStartLeft=30;
-    let cellStartTop=65;
+    let cellStartTop=85;
     let cellNumber = 1;
     for(let i=0;i<currentRoom.hero.weaponsSet.length;i++){
       //ячейка
@@ -1788,6 +1788,11 @@ function updateWeaponBar(){
         cellNumber++;
       }
     }
+	if(currentRoom.hero.consumables.length){
+ crelWeaponSelectWrap.innerHTML+= `
+<div style="top:600px;" class="inventory-type-title">Consumables</div>
+	`;
+	}
     domRoomWrapper.append(crelWeaponSelectWrap);
   }
   }
