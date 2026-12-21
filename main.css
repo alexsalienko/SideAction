@@ -671,3 +671,10 @@ display:flex;
 flex-direction:column;
 gap:20px 0;
 }
+.inventory-type-title{
+color:#fff;
+text-transform:translate;
+border-bottom:1px solid #eee;
+padding-bottom:15px;
+margin-bottom:30px;
+}
