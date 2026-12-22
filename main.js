@@ -1552,7 +1552,7 @@ function keydown(e) {
 	}
 	if (e.keyCode == 75) {
 		currentRoom.hero.weaponSelect = true;
-    renderWeaponSelect();
+    lect();
 	}
 	if (e.keyCode == 77) {
 		//M | Toggle Map
@@ -1790,10 +1790,7 @@ function updateWeaponBar(){
       }
     }//конец ячейки
 
-let domCells = document.getElementsByClassName('weapon-select-cell');
-   for(let i=0;i<domCells.length;i++){
-domCells[i].onclick = selectWeaponByClick();
-   }
+
 		
 	if(currentRoom.hero.consumables.length){
 		//if consumables
@@ -1826,6 +1823,12 @@ domCells[i].onclick = selectWeaponByClick();
 		crelWeaponSelectWrap.append(crelConsumablesWrapper);
 	}//end if consumables
     domRoomWrapper.append(crelWeaponSelectWrap);
+
+let domCells = document.getElementsByClassName('weapon-select-cell');
+   for(let i=0;i<domCells.length;i++){
+domCells[i].onclick = selectWeaponByClick();
+   }
+		
   }
   }
 
