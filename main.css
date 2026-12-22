@@ -434,7 +434,7 @@ cursor:pointer;
 
 .weapon-select-cell:hover,
 .weapon-select-cell:focus{
-    color:yellow;
+    border-color:yellow;
 }
 
 .weapon-select-cell_active{
