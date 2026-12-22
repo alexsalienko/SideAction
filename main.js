@@ -326,6 +326,7 @@ dropsSource = {
     color:'red',
     width:30,
     height:80,
+	  pic:`<div class="drop-item" style="box-shadow: blue 0px 0px 15px inset; width: 30px; height: 80px; border: 1px solid red; color: red;">Health Up</div>`,
   },
   speedUp:{
     type:'consumable',
@@ -335,6 +336,7 @@ dropsSource = {
     color:'violet',
     width:30,
     height:80,
+	  pic:`<div class="drop-item" style="box-shadow: blue 0px 0px 15px inset; width: 30px; height: 80px; border: 1px solid violet; color: violet;">Speed Up</div>`,
   },
   powerUp:{
     type:'consumable',
@@ -344,6 +346,7 @@ dropsSource = {
     color:'blue',
     width:30,
     height:80,
+	pic:`<div class="drop-item" style="box-shadow: blue 0px 0px 15px inset; width: 30px; height: 80px; border: 1px solid blue; color: blue;">Power Up</div>`,
   },
   armorUp:{
     type:'consumable',
@@ -353,6 +356,7 @@ dropsSource = {
     color:'green',
     width:30,
     height:80,
+	pic:`<div class="drop-item" style="box-shadow: blue 0px 0px 15px inset; width: 30px; height: 80px; border: 1px solid green; color: green;">Armor Up</div>`,
   },
   concentration:{
     type:'consumable',
@@ -362,6 +366,7 @@ dropsSource = {
     color:'yellow',
     width:30,
     height:80,
+	pic:`<div class="drop-item" style="box-shadow: blue 0px 0px 15px inset; width: 30px; height: 80px; border: 1px solid yellow; color: yellow;">Concentration Up</div>`,
   },
    diamond:{
     type:'jewerly',
@@ -1794,7 +1799,6 @@ function updateWeaponBar(){
 <div style="position:absolute;top:600px;" class="inventory-type-title">Consumables</div>
 	`;
 	consumCellStartLeft = 30;
-	consumCellNumber = 30;
 	let crelConsumablesWrapper = document.createElement('div');
 		crelConsumablesWrapper.id = 'consumables-wrapper';
     for(let i=0;i<currentRoom.hero.consumables.length;i++){
@@ -1805,23 +1809,17 @@ function updateWeaponBar(){
       crelWepSelItem.className += ' weapon-select-cell_active';
       }
       crelWepSelItem.style.left = consumCellStartLeft+'px';
-      crelWepSelItem.style.top = 630+'px';
+      crelWepSelItem.style.top = 0+'px';
       crelWepSelItem.style.width = gameSettings.inventoryCellWidth+'px';
       crelWepSelItem.style.height = gameSettings.inventoryCellHeight+'px';
       crelWepSelItem.setAttribute('inv-index',i);
       crelWepSelItem.innerHTML+='<div class="inv-pic-wrapper">'+currentRoom.hero.consumables[i].pic+'</div>';
       crelWepSelItem.innerHTML+='<div>'+currentRoom.hero.consumables[i].name+'</div>';
-      crelWeaponSelectWrap.append(crelWepSelItem);
+      crelConsumablesWrapper.append(crelWepSelItem);
       consumCellStartLeft+=gameSettings.inventoryCellWidth+gameSettings.inventoryGap;
-      if(cellNumber==gameSettings.inventoryCols){
-        consumCellNumber=1;
-        consumCellStartLeft = 30;
-      } else {
-        consumCellNumber++;
-      }
     }//конец ячейки consumables
 
-		domRoomWrapper.append(crelConsumablesWrapper);
+		crelWeaponSelectWrap.append(crelConsumablesWrapper);
 	}//end if consumables
     domRoomWrapper.append(crelWeaponSelectWrap);
   }
