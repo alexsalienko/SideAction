@@ -1440,7 +1440,7 @@ function dropPickingResult(i){
     }*/
 let pickedConsumObj = Object.assign({}, dropsSource[singleDrop.name]);
 currentRoom.hero.consumables.push(pickedConsumObj);
-
+console.log('currentRoom.hero.consumables',currentRoom.hero.consumables);
 	  
   } else if (singleDrop.type=='jewerly'){
     currentRoom.levelPoints+=singleDrop.points;
@@ -1801,6 +1801,7 @@ function updateWeaponBar(){
 	consumCellStartLeft = 30;
 	let crelConsumablesWrapper = document.createElement('div');
 		crelConsumablesWrapper.id = 'consumables-wrapper';
+		crelConsumablesWrapper.style="position:absolute;top:630px;";
     for(let i=0;i<currentRoom.hero.consumables.length;i++){
       //ячейка consumables
       let crelWepSelItem = document.createElement('div');
