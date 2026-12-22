@@ -320,7 +320,7 @@ dropsSource = {
   },
   healt:{
     type:'consumable',
-    name:'Health',
+    name:'healt',
 	literal: 'H',
     power:100,
     color:'red',
@@ -330,7 +330,7 @@ dropsSource = {
   },
   speedUp:{
     type:'consumable',
-    name:'Speed Up',
+    name:'speedUp',
 	literal: 'S',
     power:3,
     color:'violet',
@@ -340,7 +340,7 @@ dropsSource = {
   },
   powerUp:{
     type:'consumable',
-    name:'Power Up',
+    name:'powerUp',
 	literal: 'P',
     power:3,
     color:'blue',
@@ -350,7 +350,7 @@ dropsSource = {
   },
   armorUp:{
     type:'consumable',
-    name:'Armor Up',
+    name:'armorUp',
 	literal: 'A',
     power:3,
     color:'green',
@@ -360,7 +360,7 @@ dropsSource = {
   },
   concentration:{
     type:'consumable',
-    name:'Concentration',
+    name:'concentration',
 	literal: 'C',
     power:2,
     color:'yellow',
@@ -1796,12 +1796,12 @@ function updateWeaponBar(){
 	if(currentRoom.hero.consumables.length){
 		//if consumables
  crelWeaponSelectWrap.innerHTML+= `
-<div style="position:absolute;top:600px;" class="inventory-type-title">Consumables</div>
+<div style="position:absolute;top:550px;" class="inventory-type-title">Consumables</div>
 	`;
-	consumCellStartLeft = 30;
+	consumCellStartLeft = 0;
 	let crelConsumablesWrapper = document.createElement('div');
 		crelConsumablesWrapper.id = 'consumables-wrapper';
-		crelConsumablesWrapper.style="position:absolute;top:630px;";
+		crelConsumablesWrapper.style="position:absolute;top:610px;";
     for(let i=0;i<currentRoom.hero.consumables.length;i++){
       //ячейка consumables
       let crelWepSelItem = document.createElement('div');
