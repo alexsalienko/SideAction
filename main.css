@@ -429,6 +429,12 @@ color: #fff;
   border:1px solid white;
   position:absolute;
   padding:15px;
+cursor:pointer;
+}
+
+.weapon-select-cell:hover,
+.weapon-select-cell:focus{
+    color:yellow;
 }
 
 .weapon-select-cell_active{
