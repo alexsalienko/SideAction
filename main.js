@@ -1787,12 +1787,41 @@ function updateWeaponBar(){
       } else {
         cellNumber++;
       }
-    }
+    }//конец ячейки
 	if(currentRoom.hero.consumables.length){
 		//if consumables
  crelWeaponSelectWrap.innerHTML+= `
 <div style="position:absolute;top:600px;" class="inventory-type-title">Consumables</div>
 	`;
+	consumCellStartLeft = 30;
+	consumCellNumber = 30;
+	let crelConsumablesWrapper = document.createElement('div');
+		crelConsumablesWrapper.id = 'consumables-wrapper';
+    for(let i=0;i<currentRoom.hero.consumables.length;i++){
+      //ячейка consumables
+      let crelWepSelItem = document.createElement('div');
+      crelWepSelItem.className = 'weapon-select-cell';
+      if(i==currentRoom.hero.weaponIndex){
+      crelWepSelItem.className += ' weapon-select-cell_active';
+      }
+      crelWepSelItem.style.left = consumCellStartLeft+'px';
+      crelWepSelItem.style.top = 630+'px';
+      crelWepSelItem.style.width = gameSettings.inventoryCellWidth+'px';
+      crelWepSelItem.style.height = gameSettings.inventoryCellHeight+'px';
+      crelWepSelItem.setAttribute('inv-index',i);
+      crelWepSelItem.innerHTML+='<div class="inv-pic-wrapper">'+currentRoom.hero.consumables[i].pic+'</div>';
+      crelWepSelItem.innerHTML+='<div>'+currentRoom.hero.consumables[i].name+'</div>';
+      crelWeaponSelectWrap.append(crelWepSelItem);
+      consumCellStartLeft+=gameSettings.inventoryCellWidth+gameSettings.inventoryGap;
+      if(cellNumber==gameSettings.inventoryCols){
+        consumCellNumber=1;
+        consumCellStartLeft = 30;
+      } else {
+        consumCellNumber++;
+      }
+    }//конец ячейки consumables
+
+		domRoomWrapper.append(crelConsumablesWrapper);
 	}//end if consumables
     domRoomWrapper.append(crelWeaponSelectWrap);
   }
