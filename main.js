@@ -1826,14 +1826,14 @@ function updateWeaponBar(){
 
 let domCells = document.getElementsByClassName('weapon-select-cell');
    for(let i=0;i<domCells.length;i++){
-domCells[i].onclick = selectWeaponByClick(this);
+domCells[i].onclick = selectWeaponByClick();
    }
 		
   }
   }
 
  function selectWeaponByClick(){
-	let selectedCell = this.getAttribute('inv-index');
+	let selectedCell = 0;
 	currentRoom.hero.weaponIndex = selectedCell;
    changeWeapon(currentRoom.hero.weaponIndex);
    let domCells = document.getElementsByClassName('weapon-select-cell');
