@@ -1792,7 +1792,7 @@ function updateWeaponBar(){
 
 let domCells = document.getElementsByClassName('weapon-select-cell');
    for(let i=0;i<domCells.length;i++){
-domCells[i].onclick = selectWeaponByClick;
+domCells[i].onclick = selectWeaponByClick();
    }
 		
 	if(currentRoom.hero.consumables.length){
