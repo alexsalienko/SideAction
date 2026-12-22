@@ -1789,6 +1789,12 @@ function updateWeaponBar(){
         cellNumber++;
       }
     }//конец ячейки
+
+let domCells = document.getElementsByClassName('weapon-select-cell');
+   for(let i=0;i<domCells.length;i++){
+domCells[i].onclick = selectWeaponByClick;
+   }
+		
 	if(currentRoom.hero.consumables.length){
 		//if consumables
  crelWeaponSelectWrap.innerHTML+= `
@@ -1823,13 +1829,13 @@ function updateWeaponBar(){
   }
   }
 
- function changeWeaponByClick(){
+ function selectWeaponByClick(){
 	let selectedCell = this.getAttribute('inv-index');
 	currentRoom.hero.weaponIndex = selectedCell;
    changeWeapon(currentRoom.hero.weaponIndex);
-   let domInvSelectItemsCollection = document.getElementsByClassName('weapon-select-cell');
-   for(let i=0;i<domInvSelectItemsCollection.length;i++){
-     let singleSelect = domInvSelectItemsCollection[i];
+   let domCells = document.getElementsByClassName('weapon-select-cell');
+   for(let i=0;i<domCells.length;i++){
+     let singleSelect = domCells[i];
      //console.log('singleSelect',singleSelect.classList);
      if(singleSelect.classList.contains('weapon-select-cell_active')){
        singleSelect.classList.remove('weapon-select-cell_active');
