@@ -590,7 +590,6 @@ function createAndRenderRoom(){
   
   currentRoom.hero.left = (gameSettings.scene.width/2)-(currentRoom.hero.outerBoxWidth/2);
   
-  currentRoom.hero.weaponSelectChanged = false;
 //adding hands
   let hands = Object.assign({}, weaponsSource['hands']);
 currentRoom.hero.weaponsSet=[];
@@ -1534,27 +1533,19 @@ function keydown(e) {
   //Нажатие
 	if (e.keyCode == 68 && !currentRoom.hero.walkRightPushed) {
 		currentRoom.hero.walkRightPushed = true;
-     if(currentRoom.hero.weaponSelect && !currentRoom.hero.walkLeftPushed){
-    inventorySelectChange('right');
-    }
+
 	}
 	if (e.keyCode == 65 && !currentRoom.hero.walkLeftPushed) {
 		currentRoom.hero.walkLeftPushed = true;
-    if(currentRoom.hero.weaponSelect && !currentRoom.hero.walkRightPushed){
-     inventorySelectChange('left');
-    }
+
 	}
 	if (e.keyCode == 83 && !currentRoom.hero.crouchPushed) {
 		currentRoom.hero.crouchPushed = true;
-     if(currentRoom.hero.weaponSelect && !currentRoom.hero.walkUpPushed){
-     inventorySelectChange('down');
-    }
+
 	}
 	if (e.keyCode == 87 && !currentRoom.hero.walkUpPushed) {
 		currentRoom.hero.walkUpPushed = true;
-     if(currentRoom.hero.weaponSelect && !currentRoom.hero.crouchPushed){
-     inventorySelectChange('up');
-    }
+
 	}
 	if (e.keyCode == 74) {
 		currentRoom.hero.attackDowned = true;
@@ -1580,27 +1571,18 @@ function keyup(e) {
   //Отжатие
 	if (e.keyCode == 68) {
 		currentRoom.hero.walkRightPushed = false;
-    if(currentRoom.hero.weaponSelect){
-    currentRoom.hero.weaponSelectChanged = false
-    }
+
 	}
 	if (e.keyCode == 65) {
 		currentRoom.hero.walkLeftPushed = false;
-    if(currentRoom.hero.weaponSelect){
-    currentRoom.hero.weaponSelectChanged = false
-    }
+
 	}
 	if (e.keyCode == 83) {
 		currentRoom.hero.crouchPushed = false;
-        if(currentRoom.hero.weaponSelect){
-    currentRoom.hero.weaponSelectChanged = false
-    }
+
 	}
 	if (e.keyCode == 87) {
 		currentRoom.hero.walkUpPushed = false;
-    if(currentRoom.hero.weaponSelect){
-    currentRoom.hero.weaponSelectChanged = false
-    }
 	}
 	if (e.keyCode == 74) {
 		currentRoom.hero.attackDowned = false;
@@ -1841,19 +1823,9 @@ function updateWeaponBar(){
   }
   }
 
- function inventorySelectChange(direction){
-   if(!currentRoom.hero.weaponSelectChanged){
-    if(direction=='right' && currentRoom.hero.weaponIndex<currentRoom.hero.weaponsSet.length-1){
-      currentRoom.hero.weaponIndex++;
-    } else if(direction=='left' && currentRoom.hero.weaponIndex>0) {
-      currentRoom.hero.weaponIndex--;
-    } else if(direction=='down' && currentRoom.hero.weaponIndex<currentRoom.hero.weaponsSet.length-1){
-      if(currentRoom.hero.weaponIndex+gameSettings.inventoryCols<currentRoom.hero.weaponsSet.length){
-      currentRoom.hero.weaponIndex+=gameSettings.inventoryCols;
-      }
-    } else if(direction=='up' && currentRoom.hero.weaponIndex>gameSettings.inventoryCols-1){
-      currentRoom.hero.weaponIndex-=gameSettings.inventoryCols;
-    }
+ function changeWeaponByClick(){
+	let selectedCell = this.getAttribute('inv-index');
+	currentRoom.hero.weaponIndex = selectedCell;
    changeWeapon(currentRoom.hero.weaponIndex);
    let domInvSelectItemsCollection = document.getElementsByClassName('weapon-select-cell');
    for(let i=0;i<domInvSelectItemsCollection.length;i++){
@@ -1866,9 +1838,8 @@ function updateWeaponBar(){
        singleSelect.classList.add('weapon-select-cell_active');
      }
    }
-  currentRoom.hero.weaponSelectChanged = true;
  }
-}
+
 
   function pauseGame(){
 	if(!gameState.gamePaused){
