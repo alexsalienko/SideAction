@@ -1432,16 +1432,29 @@ function dropsCollision(){
 function dropPickingResult(i){
   let singleDrop = currentRoom.drops[i];
   if(singleDrop.type=='consumable'){
+		  //consumable starts
     /* Готовый код лечения
 	currentRoom.hero.health+=singleDrop.power;
     if(currentRoom.hero.health>currentRoom.hero.maxHealth){
       currentRoom.hero.health=currentRoom.hero.maxHealth;
 	  updateHealthBar();
     }*/
-let pickedConsumObj = Object.assign({}, dropsSource[singleDrop.name]);
-currentRoom.hero.consumables.push(pickedConsumObj);
+let consumableMatched = false;
+for(let i=0;i<currentRoom.hero.consumables.length;i++){
+	if(currentRoom.hero.consumables[i].name==singleDrop.name){
+	consumableMatched = true;
+	currentRoom.hero.consumables[i].quantity++;
+	break;
+	}
+}
+	if (!consumableMatched) {
+	let pickedConsumObj = Object.assign({}, dropsSource[singleDrop.name]);
+	pickedConsumObj.quantity =1;
+	currentRoom.hero.consumables.push(pickedConsumObj);
+	}	  
+
 console.log('currentRoom.hero.consumables',currentRoom.hero.consumables);
-	  
+	  //consumable ends
   } else if (singleDrop.type=='jewerly'){
     currentRoom.levelPoints+=singleDrop.points;
 	gameState.playerPoints+=singleDrop.points;
@@ -1464,6 +1477,7 @@ console.log('currentRoom.hero.consumables',currentRoom.hero.consumables);
     if(!weaponMatched){
        currentRoom.hero.weaponsSet.push(pickedWeaponObj);
       if(currentRoom.hero.weaponsSet.length==2){
+		  //auto weapon change to first
         changeWeapon(1);
         currentRoom.hero.weaponIndex = 1;
       }
@@ -1816,6 +1830,7 @@ function updateWeaponBar(){
       crelWepSelItem.setAttribute('inv-index',i);
       crelWepSelItem.innerHTML+='<div class="inv-pic-wrapper">'+currentRoom.hero.consumables[i].pic+'</div>';
       crelWepSelItem.innerHTML+='<div>'+currentRoom.hero.consumables[i].name+'</div>';
+		crelWepSelItem.innerHTML+='<b>quant: '+currentRoom.hero.consumables[i].quantity+'</b>';
       crelConsumablesWrapper.append(crelWepSelItem);
       consumCellStartLeft+=gameSettings.inventoryCellWidth+gameSettings.inventoryGap;
     }//конец ячейки consumables
