@@ -1552,6 +1552,7 @@ function keydown(e) {
 	}
 	if (e.keyCode == 75) {
 		currentRoom.hero.weaponSelect = true;
+		renderWeaponSelect();
 	}
 	if (e.keyCode == 77) {
 		//M | Toggle Map
