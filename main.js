@@ -1820,7 +1820,7 @@ function updateWeaponBar(){
       //ячейка consumables
       let crelWepSelItem = document.createElement('div');
       crelWepSelItem.className = 'weapon-select-cell';
-      if(i==currentRoom.hero.weaponIndex){
+      if(i==currentRoom.hero.consumables[i].active){
       crelWepSelItem.className += ' weapon-select-cell_active';
       }
       crelWepSelItem.style.left = consumCellStartLeft+'px';
