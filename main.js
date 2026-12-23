@@ -537,6 +537,9 @@ function renderWeapon(){
     if(document.getElementById('ranged-weapon')!=null){
       document.getElementById('ranged-weapon').remove();
     }
+    if(document.getElementById('consumable-in-hands')!=null){
+      document.getElementById('consumable-in-hands').remove();
+    }
     if(currentRoom.hero.weapon.type=='melee'){
     let crelWeapon = document.createElement('div');
     crelWeapon.id = 'weapon';
@@ -559,6 +562,16 @@ function renderWeapon(){
         crelRangedWeapon.innerHTML = currentRoom.hero.weapon.pic;
         crelRangedWeapon.style.top = currentRoom.hero.domRangedWeaponTop+'px';
         crelRangedWeapon.style.left = currentRoom.hero.domRangedWeaponLeft+'px';
+        domHero.append(crelRangedWeapon);
+      }
+  }  else if(currentRoom.hero.weapon.type=='consumable') {
+      if(currentRoom.hero.weapon.pic){
+        crelRangedWeapon = document.createElement('div');
+        crelRangedWeapon.id = 'consumable-in-hands';
+        crelRangedWeapon.style.position = 'absolute';
+        crelRangedWeapon.innerHTML = currentRoom.hero.weapon.pic;
+    crelWeapon.style.top=currentRoom.hero.domMeleeWeaponTop+'px';
+    crelWeapon.style.left=currentRoom.hero.domMeleeWeaponLeft+'px';
         domHero.append(crelRangedWeapon);
       }
   }
