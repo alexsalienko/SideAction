@@ -602,7 +602,8 @@ function createAndRenderRoom(){
     currentRoom.hero.weaponsSet.push(weapon);
   }
   currentRoom.hero.weapon = currentRoom.hero.weaponsSet[1];
-  currentRoom.hero.weaponIndex = 1;
+  currentRoom.hero.activeInvIndex = 1;
+currentRoom.hero.activeInvType = 'weapon';
 gameState.firstWeaponsSetPlaced = true;
   } //Самый начальный сет конец
   currentRoom.hero.singleShotDelay = 0;
@@ -1177,9 +1178,9 @@ function hitEnemy(b,i){
 if(currentRoom.hero.weapon.durability){
            currentRoom.hero.weapon.durability--;
            if(currentRoom.hero.weapon.durability==0){
-             currentRoom.hero.weaponsSet.splice(currentRoom.hero.weaponIndex,1);
+             currentRoom.hero.weaponsSet.splice(currentRoom.hero.activeInvIndex,1);
              changeWeapon(0);
-			   currentRoom.hero.weaponIndex = 0;
+			   currentRoom.hero.activeInvIndex = 0;
            } else {
            updateWeaponBar();
            }
@@ -1483,7 +1484,7 @@ console.log('currentRoom.hero.consumables',currentRoom.hero.consumables);
       if(currentRoom.hero.weaponsSet.length==2){
 		  //auto weapon change to first
         changeWeapon(1);
-        currentRoom.hero.weaponIndex = 1;
+        currentRoom.hero.activeInvIndex = 1;
       }
      
     }
@@ -1728,8 +1729,8 @@ function updateHealthBar(){
   document.getElementById('hero-current-health').innerHTML = currentRoom.hero.health+'/'+currentRoom.hero.maxHealth;
 }
 
-function changeWeapon(weaponIndex){
-  currentRoom.hero.weapon = currentRoom.hero.weaponsSet[weaponIndex];
+function changeWeapon(activeInvIndex){
+  currentRoom.hero.weapon = currentRoom.hero.weaponsSet[activeInvIndex];
   renderWeapon();
   updateWeaponBar();
   //console.log('currentRoom.hero.weapon',currentRoom.hero.weapon);
@@ -1764,7 +1765,7 @@ function updateWeaponBar(){
       //ячейка weapon
       let crelWepSelItem = document.createElement('div');
       crelWepSelItem.className = 'weapon-select-cell';
-      if(i==currentRoom.hero.weaponIndex){
+      if(i==currentRoom.hero.activeInvIndex && currentRoom.hero.activeInvType == 'weapon'){
       crelWepSelItem.className += ' weapon-select-cell_active';
       }
       crelWepSelItem.style.left = cellStartLeft+'px';
@@ -1806,7 +1807,7 @@ function updateWeaponBar(){
       //ячейка consumables
       let crelWepSelItem = document.createElement('div');
       crelWepSelItem.className = 'weapon-select-cell';
-      if(i==currentRoom.hero.consumables[i].active){
+      if(i==currentRoom.hero.activeInvIndex && currentRoom.hero.activeInvType == 'consumable'){
       crelWepSelItem.className += ' weapon-select-cell_active';
       }
       crelWepSelItem.style.left = consumCellStartLeft+'px';
@@ -1837,8 +1838,9 @@ domCells[i].onclick = selectWeaponByClick;
  function selectWeaponByClick(){
 	let selectedType = this.getAttribute('inv-type');
 	let selectedCell = this.getAttribute('inv-index');
-	currentRoom.hero.weaponIndex = selectedCell;
-   changeWeapon(currentRoom.hero.weaponIndex);
+	currentRoom.hero.activeInvIndex = selectedCell;
+	currentRoom.hero.activeInvType = selectedType; 
+   changeWeapon(currentRoom.hero.activeInvIndex);
    let domCells = document.getElementsByClassName('weapon-select-cell');
    for(let i=0;i<domCells.length;i++){
      let singleSelect = domCells[i];
@@ -1846,7 +1848,7 @@ domCells[i].onclick = selectWeaponByClick;
      if(singleSelect.classList.contains('weapon-select-cell_active')){
        singleSelect.classList.remove('weapon-select-cell_active');
      }
-     if(+singleSelect.getAttribute('inv-index')==currentRoom.hero.weaponIndex && singleSelect.getAttribute('inv-type')==selectedType){
+     if(+singleSelect.getAttribute('inv-index')==currentRoom.hero.activeInvIndex && singleSelect.getAttribute('inv-type')==selectedType){
        singleSelect.classList.add('weapon-select-cell_active');
      }
    }
