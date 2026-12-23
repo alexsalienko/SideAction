@@ -1552,9 +1552,6 @@ function keydown(e) {
 		currentRoom.hero.walkUpPushed = true;
 
 	}
-	if (e.keyCode == 74) {
-		currentRoom.hero.attackDowned = true;
-	}
 	if (e.keyCode == 70) {
 		//F | show weaponSelect
 		currentRoom.hero.weaponSelect = true;
@@ -1589,9 +1586,6 @@ function keyup(e) {
 	}
 	if (e.keyCode == 87) {
 		currentRoom.hero.walkUpPushed = false;
-	}
-	if (e.keyCode == 74) {
-		currentRoom.hero.attackDowned = false;
 	}
   if (e.keyCode == 70) {
 	  //F | hide weaponSelect
@@ -2438,8 +2432,13 @@ globalTimers();
 //toggleRegionMap();
 document.addEventListener('keydown',keydown);
 document.addEventListener('keyup',keyup);
-
-
+//attack on mouse click anywhere
+document.addEventListener('mousedown',function(){
+	currentRoom.hero.attackDowned = true;
+});
+document.addEventListener('mouseup',function(){
+	currentRoom.hero.attackDowned = false;
+});
 
 //DevTools starts
 function devToolsRender(){
