@@ -1841,6 +1841,7 @@ domCells[i].onclick = selectWeaponByClick;
   }
 
  function selectWeaponByClick(){
+	let selectedType = this.getAttribute('inv-type');
 	let selectedCell = this.getAttribute('inv-index');
 	currentRoom.hero.weaponIndex = selectedCell;
    changeWeapon(currentRoom.hero.weaponIndex);
@@ -1851,7 +1852,7 @@ domCells[i].onclick = selectWeaponByClick;
      if(singleSelect.classList.contains('weapon-select-cell_active')){
        singleSelect.classList.remove('weapon-select-cell_active');
      }
-     if(+singleSelect.getAttribute('inv-index')==currentRoom.hero.weaponIndex){
+     if(+singleSelect.getAttribute('inv-index')==currentRoom.hero.weaponIndex && singleSelect.getAttribute('inv-type')==selectedType){
        singleSelect.classList.add('weapon-select-cell_active');
      }
    }
