@@ -1735,7 +1735,6 @@ function updateHealthBar(){
 }
 
 function changeWeapon(weaponIndex){
-  currentRoom.hero.weapon = {};
   currentRoom.hero.weapon = currentRoom.hero.weaponsSet[weaponIndex];
   renderWeapon();
   updateWeaponBar();
@@ -1768,7 +1767,7 @@ function updateWeaponBar(){
     let cellStartTop=85;
     let cellNumber = 1;
     for(let i=0;i<currentRoom.hero.weaponsSet.length;i++){
-      //ячейка
+      //ячейка weapon
       let crelWepSelItem = document.createElement('div');
       crelWepSelItem.className = 'weapon-select-cell';
       if(i==currentRoom.hero.weaponIndex){
@@ -1779,6 +1778,7 @@ function updateWeaponBar(){
       crelWepSelItem.style.width = gameSettings.inventoryCellWidth+'px';
       crelWepSelItem.style.height = gameSettings.inventoryCellHeight+'px';
       crelWepSelItem.setAttribute('inv-index',i);
+	crelWepSelItem.setAttribute('inv-type','weapon');
       crelWepSelItem.innerHTML+='<div class="inv-pic-wrapper">'+currentRoom.hero.weaponsSet[i].pic+'</div>';
       crelWepSelItem.innerHTML+='<div>'+currentRoom.hero.weaponsSet[i].name+'</div>';
       if(currentRoom.hero.weaponsSet[i].type=='ranged'){
@@ -1795,7 +1795,7 @@ function updateWeaponBar(){
       } else {
         cellNumber++;
       }
-    }//конец ячейки
+    }//конец ячейки weapon
 
 
 		
@@ -1820,6 +1820,7 @@ function updateWeaponBar(){
       crelWepSelItem.style.width = gameSettings.inventoryCellWidth+'px';
       crelWepSelItem.style.height = gameSettings.inventoryCellHeight+'px';
       crelWepSelItem.setAttribute('inv-index',i);
+	crelWepSelItem.setAttribute('inv-type','consumable');
       crelWepSelItem.innerHTML+='<div class="inv-pic-wrapper">'+currentRoom.hero.consumables[i].pic+'</div>';
       crelWepSelItem.innerHTML+='<div>'+currentRoom.hero.consumables[i].name+'</div>';
 		crelWepSelItem.innerHTML+='<b>quant: '+currentRoom.hero.consumables[i].quantity+'</b>';
