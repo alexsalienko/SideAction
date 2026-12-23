@@ -735,8 +735,15 @@ function heroAttacks() {
      } else if (currentRoom.hero.weapon.type=='ranged') {
        rangedWeaponAttack(currentRoom.hero.weapon);
      }
+   } else if(currentRoom.hero.attackDowned && currentRoom.hero.activeInvType=='consumable') {
+		useConsumable();
    }
 }   
+
+function useConsumable() {
+
+alert('useConsumable');
+}
 
 function rangedWeaponAttack(weapon) {
    //console.log('ranged attack');
