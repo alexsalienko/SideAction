@@ -748,6 +748,27 @@ document.getElementById('consumable-in-hands').setAttribute('postuse-timer',game
 document.getElementById('consumable-in-hands').classList.add('cons-phase-1');
 }
 
+function consumTimersChange() {
+if(document.getElementById('consumable-in-hands')!=null) {
+	let domConsumable = document.getElementById('consumable-in-hands');
+	if(+domConsumable.getAttribute('preuse-timer')>0) {
+		let timer = +domConsumable.getAttribute('preuse-timer');
+		timer--;
+		domConsumable.setAttribute('preuse-timer',timer);
+	} else if(+domConsumable.getAttribute('preuse-timer')==0 && domConsumable.classList.contains('cons-phase-1')) {
+domConsumable.classList.remove('cons-phase-1');
+domConsumable.classList.add('cons-phase-2');
+	} else if(+domConsumable.getAttribute('postuse-timer')>0 && domConsumable.classList.contains('cons-phase-2')) {
+let timer = +domConsumable.getAttribute('postuse-timer');
+		timer--;
+		domConsumable.setAttribute('postuse-timer',timer);
+	} else if(+domConsumable.getAttribute('postuse-timer')==0 && domConsumable.classList.contains('cons-phase-2')) {
+document.getElementById('consumable-in-hands').remove();
+		changeWeapon(1);
+	}
+}
+}
+
 function rangedWeaponAttack(weapon) {
    //console.log('ranged attack');
   if(currentRoom.hero.weapon.ammo && !currentRoom.hero.singleShotDelay /*&& currentRoom.hero.weapon.currentClipFill>0*/){
