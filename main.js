@@ -1743,7 +1743,11 @@ function updateHealthBar(){
 }
 
 function changeWeapon(activeInvIndex){
+if(currentRoom.hero.activeInvType=='weapon'){
   currentRoom.hero.weapon = currentRoom.hero.weaponsSet[activeInvIndex];
+} else if(currentRoom.hero.activeInvType=='consumable') {
+currentRoom.hero.weapon = currentRoom.hero.consumables[activeInvIndex];
+}
   renderWeapon();
   updateWeaponBar();
   //console.log('currentRoom.hero.weapon',currentRoom.hero.weapon);
