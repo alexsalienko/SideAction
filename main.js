@@ -1555,7 +1555,8 @@ function keydown(e) {
 	if (e.keyCode == 74) {
 		currentRoom.hero.attackDowned = true;
 	}
-	if (e.keyCode == 75) {
+	if (e.keyCode == 70) {
+		//F | show weaponSelect
 		currentRoom.hero.weaponSelect = true;
 		renderWeaponSelect();
 	}
@@ -1592,7 +1593,8 @@ function keyup(e) {
 	if (e.keyCode == 74) {
 		currentRoom.hero.attackDowned = false;
 	}
-  if (e.keyCode == 75) {
+  if (e.keyCode == 70) {
+	  //F | hide weaponSelect
 		currentRoom.hero.weaponSelect = false;
 	if(document.getElementById('weapon-select-box')!=null){
     document.getElementById('weapon-select-box').remove();
