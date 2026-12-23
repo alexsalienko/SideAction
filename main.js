@@ -37,6 +37,8 @@ gameSettings = {
   inventoryCellHeight:110,
   mapPointsMax:3,
 startHeroWeaponsSet:['knife','machineGun'],
+	consPreUseTimer: 100,
+consPostUseTimer: 100,
 }
 
 heroSource = {
@@ -741,8 +743,9 @@ function heroAttacks() {
 }   
 
 function useConsumable() {
-
-alert('useConsumable');
+document.getElementById('consumable-in-hands').setAttribute('preuse-timer',gameSettings.consPreUseTimer);
+document.getElementById('consumable-in-hands').setAttribute('postuse-timer',gameSettings.consPostUseTimer);
+document.getElementById('consumable-in-hands').classList.add('cons-phase-1');
 }
 
 function rangedWeaponAttack(weapon) {
