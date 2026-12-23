@@ -1833,7 +1833,7 @@ domCells[i].onclick = selectWeaponByClick;
   }
 
  function selectWeaponByClick(){
-	let selectedCell = 0;
+	let selectedCell = this.getAttribute('inv-index');
 	currentRoom.hero.weaponIndex = selectedCell;
    changeWeapon(currentRoom.hero.weaponIndex);
    let domCells = document.getElementsByClassName('weapon-select-cell');
