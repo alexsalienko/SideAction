@@ -1179,6 +1179,7 @@ if(currentRoom.hero.weapon.durability){
            if(currentRoom.hero.weapon.durability==0){
              currentRoom.hero.weaponsSet.splice(currentRoom.hero.weaponIndex,1);
              changeWeapon(0);
+			   currentRoom.hero.weaponIndex = 0;
            } else {
            updateWeaponBar();
            }
