@@ -570,8 +570,8 @@ function renderWeapon(){
         crelRangedWeapon.id = 'consumable-in-hands';
         crelRangedWeapon.style.position = 'absolute';
         crelRangedWeapon.innerHTML = currentRoom.hero.weapon.pic;
-    crelWeapon.style.top=currentRoom.hero.domMeleeWeaponTop+'px';
-    crelWeapon.style.left=currentRoom.hero.domMeleeWeaponLeft+'px';
+    crelRangedWeapon.style.top=currentRoom.hero.domMeleeWeaponTop+'px';
+    crelRangedWeapon.style.left=currentRoom.hero.domMeleeWeaponLeft+'px';
         domHero.append(crelRangedWeapon);
       }
   }
