@@ -36,6 +36,7 @@ gameSettings = {
   inventoryCellWidth:150,
   inventoryCellHeight:110,
   mapPointsMax:3,
+startHeroWeaponsSet:['knife','machineGun'],
 }
 
 heroSource = {
@@ -404,6 +405,7 @@ dropsSource = {
 
 gameState = {
   gameOver:false,
+	firstWeaponsSetPlaced:false,
   currentLevel:0,
   playerPoints:0,
   mapPointSections:[],
@@ -589,18 +591,20 @@ function createAndRenderRoom(){
   //hero initialization
   
   currentRoom.hero.left = (gameSettings.scene.width/2)-(currentRoom.hero.outerBoxWidth/2);
-  
+  if(!gameState.firstWeaponsSetPlaced){//Самый начальный сет
 //adding hands
   let hands = Object.assign({}, weaponsSource['hands']);
-currentRoom.hero.weaponsSet=[];
+
   currentRoom.hero.weaponsSet.push(hands);
   //room weapons set
-  for(let i = 0;i<currentPoint.rules.weaponsTypes.length;i++){
-    let weapon = Object.assign({}, weaponsSource[currentPoint.rules.weaponsTypes[i]]);
+  for(let i = 0;i<gameSettings.startHeroWeaponsSet.length;i++){
+    let weapon = Object.assign({}, weaponsSource[gameSettings.startHeroWeaponsSet[i]]);
     currentRoom.hero.weaponsSet.push(weapon);
   }
   currentRoom.hero.weapon = currentRoom.hero.weaponsSet[1];
   currentRoom.hero.weaponIndex = 1;
+gameState.firstWeaponsSetPlaced = true;
+  } //Самый начальный сет конец
   currentRoom.hero.singleShotDelay = 0;
   //currentRoom.hero.weapon.currentClipFill = currentRoom.hero.weapon.clipMax;
 
