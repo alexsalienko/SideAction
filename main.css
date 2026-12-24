@@ -693,6 +693,7 @@ top: 0 !important;
 .cons-phase-2{
 top: 50px !important;
   left: 50px !important;
+  transform: rotate(-45deg);
 }
 .consum-usage-layer{
 display:flex;
