@@ -428,7 +428,7 @@ let gameLevels = [
 	},
 	{
 	name:'Forest',
-	dropsRandMass:['healt','armorUp','diamond','necklace','brilliant','coin'], //['healt','concentration','speedUp','powerUp','armorUp','diamond','necklace','brilliant','coin'],
+	dropsRandMass:['healt','diamond','necklace','brilliant','coin'], //['healt','concentration','speedUp','powerUp','armorUp','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['small','small-2','medium','medium-2','big','big-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],
 	newWeapons:[],
