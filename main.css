@@ -694,3 +694,18 @@ top: 0 !important;
 top: 50px !important;
   left: 50px !important;
 }
+.consum-usage-layer{
+display:flex;
+align-items:center;
+text-align:center;
+border:1px solid green;
+position:absolute;
+top:0;
+left:0;
+right:0;
+bottom:0;
+z-index:9;
+  color: green;
+  justify-content: center;
+box-shadow:inset 0 30px 30px green;
+}
