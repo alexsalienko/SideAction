@@ -763,6 +763,7 @@ let crelConsumUsageLayer = document.createElement('div');
 crelConsumUsageLayer.className='consum-usage-layer';
 crelConsumUsageLayer.innerHTML = 'Healt increase +100';
 crelConsumUsageLayer.setAttribute('fade-out',0.1);
+crelConsumUsageLayer.style.opacity=1;
 domRoomWrapper.append(crelConsumUsageLayer);
 
 	currentRoom.hero.health+=100;
