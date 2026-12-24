@@ -428,7 +428,7 @@ let gameLevels = [
 	},
 	{
 	name:'Forest',
-	dropsRandMass: ['healt','concentration','speedUp','powerUp','armorUp','diamond','necklace','brilliant','coin'],
+	dropsRandMass:['healt','armorUp','diamond','necklace','brilliant','coin'], //['healt','concentration','speedUp','powerUp','armorUp','diamond','necklace','brilliant','coin'],
   enemsRandMass: ['small','small-2','medium','medium-2','big','big-2'],
   weaponsRandMass: ['gun','machineGun','rifle','knife','machete','axe'],
 	newWeapons:[],
@@ -787,6 +787,7 @@ document.getElementById('consumable-in-hands').remove();
 		currentRoom.hero.activeInvType = 'weapon';
 			changeWeapon(0);
 		} else if(currentRoom.hero.consumables[currentRoom.hero.activeInvIndex].quantity>1){
+	currentRoom.hero.consumables[currentRoom.hero.activeInvIndex].quantity--;
 domConsumable.classList.remove('cons-phase-2');
 		}
 
