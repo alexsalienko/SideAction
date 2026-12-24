@@ -685,3 +685,12 @@ border-bottom:1px solid #555;
 padding-bottom:15px;
 margin-bottom:30px;
 }
+.cons-phase-1{
+top: 0 !important;
+  left: -50px !important;
+  transform: rotate(-45deg);
+}
+.cons-phase-2{
+top: 50px !important;
+  left: 50px !important;
+}
