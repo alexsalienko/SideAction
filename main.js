@@ -37,8 +37,8 @@ gameSettings = {
   inventoryCellHeight:110,
   mapPointsMax:3,
 startHeroWeaponsSet:['knife','machineGun'],
-	consPreUseTimer: 100,
-consPostUseTimer: 100,
+	consPreUseTimer: 30,
+consPostUseTimer: 30,
 }
 
 heroSource = {
@@ -758,6 +758,19 @@ if(document.getElementById('consumable-in-hands')!=null) {
 	} else if(+domConsumable.getAttribute('preuse-timer')==0 && domConsumable.classList.contains('cons-phase-1')) {
 domConsumable.classList.remove('cons-phase-1');
 domConsumable.classList.add('cons-phase-2');
+		//применение начало
+let crelConsumUsageLayer = document.createElement('div');
+crelConsumUsageLayer.className='consum-usage-layer';
+crelConsumUsageLayer.innerHTML = 'Healt increase +100';
+crelConsumUsageLayer.setAttribute('fade-out','0.05');
+domRoomWrapper.append(crelConsumUsageLayer);
+
+	currentRoom.hero.health+=100;
+    if(currentRoom.hero.health>currentRoom.hero.maxHealth){
+      currentRoom.hero.health=currentRoom.hero.maxHealth;
+    }
+		updateHealthBar();
+		//применение конец
 	} else if(+domConsumable.getAttribute('postuse-timer')>0 && domConsumable.classList.contains('cons-phase-2')) {
 let timer = +domConsumable.getAttribute('postuse-timer');
 		timer--;
