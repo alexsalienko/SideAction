@@ -743,7 +743,9 @@ function heroAttacks() {
 }   
 
 function useConsumable() {
+	if(!currentRoom.hero.meleeRolls){
 currentRoom.hero.meleeRolls = true;
+	}
 document.getElementById('consumable-in-hands').setAttribute('preuse-timer',gameSettings.consPreUseTimer);
 document.getElementById('consumable-in-hands').setAttribute('postuse-timer',gameSettings.consPostUseTimer);
 document.getElementById('consumable-in-hands').classList.add('cons-phase-1');
@@ -763,7 +765,7 @@ domConsumable.classList.add('cons-phase-2');
 let crelConsumUsageLayer = document.createElement('div');
 crelConsumUsageLayer.className='consum-usage-layer';
 crelConsumUsageLayer.innerHTML = 'Healt increase +100';
-crelConsumUsageLayer.setAttribute('fade-out',0.01);
+crelConsumUsageLayer.setAttribute('fade-out',0.1);
 crelConsumUsageLayer.style.opacity=1;
 domRoomWrapper.append(crelConsumUsageLayer);
 
