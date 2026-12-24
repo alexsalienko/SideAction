@@ -777,7 +777,7 @@ let timer = +domConsumable.getAttribute('postuse-timer');
 		domConsumable.setAttribute('postuse-timer',timer);
 	} else if(+domConsumable.getAttribute('postuse-timer')==0 && domConsumable.classList.contains('cons-phase-2')) {
 document.getElementById('consumable-in-hands').remove();
-		changeWeapon(1);
+		
 	}
 }
 }
