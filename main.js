@@ -1136,6 +1136,9 @@ if(allFaded){
   }
 }
 }
+
+consumTimersChange();
+	
 }// timers ends
 
 function moveProjectiles() {
