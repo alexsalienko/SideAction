@@ -781,7 +781,15 @@ let timer = +domConsumable.getAttribute('postuse-timer');
 		domConsumable.setAttribute('postuse-timer',timer);
 	} else if(+domConsumable.getAttribute('postuse-timer')==0 && domConsumable.classList.contains('cons-phase-2')) {
 		//consumUse final
+		if(currentRoom.hero.consumables[activeInvIndex].quantity==1){
 document.getElementById('consumable-in-hands').remove();
+		currentRoom.hero.consumables.splice(activeInvIndex,1);
+		currentRoom.hero.activeInvType = 'weapon';
+			changeWeapon(0);
+		} else if(currentRoom.hero.consumables[activeInvIndex].quantity>1){
+domConsumable.classList.remove('cons-phase-2');
+		}
+
 		currentRoom.hero.meleeRolls = false;
 	}
 }
