@@ -743,12 +743,13 @@ function heroAttacks() {
 }   
 
 function useConsumable() {
-	if(!currentRoom.hero.meleeRolls){
+	if(!domConsumable.classList.contains('cons-phase-1') && domConsumable.classList.contains('cons-phase-2')){
 currentRoom.hero.meleeRolls = true;
-	}
+	
 document.getElementById('consumable-in-hands').setAttribute('preuse-timer',gameSettings.consPreUseTimer);
 document.getElementById('consumable-in-hands').setAttribute('postuse-timer',gameSettings.consPostUseTimer);
 document.getElementById('consumable-in-hands').classList.add('cons-phase-1');
+	}
 }
 
 function consumTimersChange() {
