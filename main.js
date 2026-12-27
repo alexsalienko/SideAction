@@ -659,7 +659,7 @@ changeActiveScreen('roomScreen');
 
 function changeActiveScreen(screen){
 	gameState.activeScreen = screen;
-	if(screen=='roomScreene'){
+	if(screen=='roomScreen'){
 	document.querySelector('body').classList.add('room-is-active');
 	} else if(document.querySelector('body').classList.contains('room-is-active')){
 document.querySelector('body').classList.remove('room-is-active');
