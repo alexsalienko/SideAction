@@ -738,7 +738,7 @@ function autoReCreateWave(){
 }
 
 function heroAttacks() {
-   if(gameState.activeScreen=='roomScrene'){
+   if(gameState.activeScreen=='roomScreen'){
    if(currentRoom.hero.attackDowned && currentRoom.hero.activeInvType=='weapon'){
      
      if(currentRoom.hero.weapon.type=='melee'){
