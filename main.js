@@ -754,7 +754,9 @@ function heroAttacks() {
 }   
 
 function useConsumable() {
-
+if(!currentRoom.hero.freeze){
+currentRoom.hero.freeze = true;
+}
 	
 document.getElementById('consumable-in-hands').setAttribute('preuse-timer',gameSettings.consPreUseTimer);
 document.getElementById('consumable-in-hands').setAttribute('postuse-timer',gameSettings.consPostUseTimer);
@@ -801,7 +803,7 @@ document.getElementById('consumable-in-hands').remove();
 	currentRoom.hero.consumables[currentRoom.hero.activeInvIndex].quantity--;
 domConsumable.classList.remove('cons-phase-2');
 		}
-
+currentRoom.hero.freeze = false;
 		
 	}
 }
@@ -1680,6 +1682,7 @@ function keyup(e) {
   if (e.keyCode == 70) {
 	  //F | hide weaponSelect
 		currentRoom.hero.weaponSelect = false;
+	  changeActiveScreen('roomScreen');
 	if(document.getElementById('weapon-select-box')!=null){
     document.getElementById('weapon-select-box').remove();
     pauseGame();
@@ -1845,6 +1848,7 @@ function updateWeaponBar(){
 
   function renderWeaponSelect(){
     if(!gameState.gamePaused && document.getElementById('weapon-select-box')==null){
+	changeActiveScreen('weaponSelectScreen');
     pauseGame();
     let crelWeaponSelectWrap = document.createElement('div');
     crelWeaponSelectWrap.id = "weapon-select-box";
