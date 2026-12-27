@@ -618,8 +618,8 @@ function createAndRenderRoom(){
     currentRoom.hero.weaponsSet.push(weapon);
   }
   currentRoom.hero.weapon = currentRoom.hero.weaponsSet[1];
-  currentRoom.hero.InvIndex = 1;
-currentRoom.hero.InvType = 'weapon';
+  currentRoom.hero.activeInvIndex = 1;
+currentRoom.hero.activeInvType = 'weapon';
 gameState.firstWeaponsSetPlaced = true;
   } //Самый начальный сет конец
   currentRoom.hero.singleShotDelay = 0;
