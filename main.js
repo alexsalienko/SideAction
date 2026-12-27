@@ -407,6 +407,7 @@ dropsSource = {
 
 gameState = {
   gameOver:false,
+activeScreen:'startScreen',
 	firstWeaponsSetPlaced:false,
   currentLevel:0,
   playerPoints:0,
@@ -617,8 +618,8 @@ function createAndRenderRoom(){
     currentRoom.hero.weaponsSet.push(weapon);
   }
   currentRoom.hero.weapon = currentRoom.hero.weaponsSet[1];
-  currentRoom.hero.activeInvIndex = 1;
-currentRoom.hero.activeInvType = 'weapon';
+  currentRoom.hero.InvIndex = 1;
+currentRoom.hero.InvType = 'weapon';
 gameState.firstWeaponsSetPlaced = true;
   } //Самый начальный сет конец
   currentRoom.hero.singleShotDelay = 0;
@@ -652,10 +653,18 @@ domRoomWrapper.append(crelRoomTopBar);
   heroRender();
   createAndRenderWave();
 renderLevelPanel();
-gameState.roomIsActive = true;
 
+changeActiveScreen('roomScreen');
 }
 
+function changeActiveScreen(screen){
+	gameState.activeScreen = screen;
+	if(screen=='roomScreene'){
+	document.querySelector('body').classList.add('room-is-active');
+	} else if(document.querySelector('body').classList.contains('room-is-active')){
+document.querySelector('body').classList.remove('room-is-active');
+	}
+}
 
 function createAndRenderWave(){
   let currentPoint = gameState.mapPoints[gameState.currentMapPointCol][gameState.currentMapPointRow];
@@ -1600,6 +1609,7 @@ function roomFinished(){
 		toggleMap();
 	}
 	);
+	changeActiveScreen('roomFinishedScreen');
 }
   
 function levelEndPointsCalc(){
@@ -1971,6 +1981,7 @@ crelGameFinishedScreen.innerHTML =
 `;
 domScene.append(crelGameFinishedScreen);
 	}
+	changeActiveScreen('gameFinishedScreen');
 }
 
 function buildMapSections(){
@@ -2279,11 +2290,11 @@ function toggleMap(){
 	if(rendMap.classList.contains('map-visible')){
 		rendMap.classList.remove('map-visible');
 		rendMap.classList.add('map-hidden');
-		gameState.roomIsActive = true;
+		
 	} else if (rendMap.classList.contains('map-hidden')) {
 		rendMap.classList.remove('map-hidden');
 		rendMap.classList.add('map-visible');
-		gameState.roomIsActive = true;
+		changeActiveScreen('mapScreen');
 	}
 	pauseGame();
 }
@@ -2299,6 +2310,7 @@ function toggleRegionMap(doPause=false){
 		rendMap.classList.add('map-hidden');
 	} else if (rendMap!=null && rendMap.classList.contains('map-hidden') || document.getElementById('region-map')==null) {
 		renderRegionMap();
+		changeActiveScreen('regionMapScreen');
 	}
 }
 
