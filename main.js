@@ -1593,6 +1593,7 @@ function roomFinished(){
 	<button id="room-map-btn" class="room-map-btn">Open map (M)</button>
 	`;
 	domRoomWrapper.append(crelSuccessWrapp);
+	pauseGame();
 	document.getElementById('room-map-btn').addEventListener('click',
 	function(){
 		document.getElementById('room-finished-wrap').remove();
