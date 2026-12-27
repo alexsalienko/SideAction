@@ -652,7 +652,7 @@ domRoomWrapper.append(crelRoomTopBar);
   heroRender();
   createAndRenderWave();
 renderLevelPanel();
-
+gameState.roomIsActive = 1;
 
 }
 
