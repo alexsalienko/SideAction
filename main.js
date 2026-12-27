@@ -652,7 +652,7 @@ domRoomWrapper.append(crelRoomTopBar);
   heroRender();
   createAndRenderWave();
 renderLevelPanel();
-gameState.roomIsActive = 1;
+gameState.roomIsActive = true;
 
 }
 
@@ -1593,7 +1593,7 @@ function roomFinished(){
 	<button id="room-map-btn" class="room-map-btn">Open map (M)</button>
 	`;
 	domRoomWrapper.append(crelSuccessWrapp);
-	pauseGame();
+	gameState.roomIsActive = false;
 	document.getElementById('room-map-btn').addEventListener('click',
 	function(){
 		document.getElementById('room-finished-wrap').remove();
@@ -1939,11 +1939,13 @@ domCells[i].onclick = selectWeaponByClick;
     //clearInterval(nIntervId);
 	gameState.gamePaused = true;
 	console.log('pause set');
+	gameState.roomIsActive = false;
   } else {
     //clearInterval(nIntervId);
     //nIntervId = setInterval(frameBuilder,35/*16.7*/);
 	gameState.gamePaused = false;
 	console.log('run/unpause set');
+	gameState.roomIsActive = true;
   }
   }
 
@@ -2277,9 +2279,11 @@ function toggleMap(){
 	if(rendMap.classList.contains('map-visible')){
 		rendMap.classList.remove('map-visible');
 		rendMap.classList.add('map-hidden');
+		gameState.roomIsActive = true;
 	} else if (rendMap.classList.contains('map-hidden')) {
 		rendMap.classList.remove('map-hidden');
 		rendMap.classList.add('map-visible');
+		gameState.roomIsActive = true;
 	}
 	pauseGame();
 }
