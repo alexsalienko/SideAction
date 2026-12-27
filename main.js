@@ -868,6 +868,7 @@ function rangedWeaponAttack(weapon) {
 function meeleWeaponAttack(weapon) {
 if(!currentRoom.hero.meleeRolls){
 currentRoom.hero.meleeRolls = true;
+currentRoom.hero.freeze = true;
 }
 }
 
@@ -944,6 +945,7 @@ function rollMelee(){
     domHeroWeapon.style.left=currentRoom.hero.domMeleeWeaponLeft+'px';
     domHeroWeapon.style.removeProperty('transform');
     currentRoom.hero.meleeRolls = false;
+	currentRoom.hero.freeze = false;
   }
 
   if(currentRoom.hero.meleeStageSpeed){
@@ -1698,7 +1700,7 @@ if(document.getElementById('hero')!=null){
         domHero.setAttribute('direction',currentRoom.hero.direction);
   }
   //moves toRight
-   if(currentRoom.hero.walkRightPushed && !currentRoom.hero.crouchPushed && !currentRoom.hero.meleeRolls){
+   if(currentRoom.hero.walkRightPushed && !currentRoom.hero.crouchPushed && !currentRoom.hero.freeze){
     currentRoom.frontEnemyRightEdge = 'empty';
       for(let b=0;b<currentRoom.enems.length;b++){
       let singleEn = currentRoom.enems[b];
@@ -1723,7 +1725,7 @@ if(document.getElementById('hero')!=null){
     domHero.style.left=currentRoom.hero.left+'px';
   }
   //moves toLeft
-  if(currentRoom.hero.walkLeftPushed && !currentRoom.hero.crouchPushed && !currentRoom.hero.meleeRolls){
+  if(currentRoom.hero.walkLeftPushed && !currentRoom.hero.crouchPushed && !currentRoom.hero.freeze){
     currentRoom.frontEnemyLeftEdge = 'empty';
       for(let b=0;b<currentRoom.enems.length;b++){
       let singleEn = currentRoom.enems[b];
