@@ -738,7 +738,7 @@ function autoReCreateWave(){
 }
 
 function heroAttacks() {
-   
+   if(gameState.activeScreen=='roomScrene'){
    if(currentRoom.hero.attackDowned && currentRoom.hero.activeInvType=='weapon'){
      
      if(currentRoom.hero.weapon.type=='melee'){
@@ -749,6 +749,8 @@ function heroAttacks() {
    } else if(currentRoom.hero.attackDowned && currentRoom.hero.activeInvType=='consumable') {
 		useConsumable();
    }
+
+}
 }   
 
 function useConsumable() {
