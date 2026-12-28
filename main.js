@@ -2545,8 +2545,10 @@ document.addEventListener('mousedown',function(){
 	currentRoom.hero.attackDowned = true;
 });
 document.addEventListener('mouseup',function(){
+	if(currentRoom.hero.attackDowned){
 	currentRoom.hero.attackDowned = false;
 	currentRoom.hero.freeze = false;
+	}
 });
 
 //DevTools starts
