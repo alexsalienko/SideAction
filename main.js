@@ -803,7 +803,7 @@ document.getElementById('consumable-in-hands').remove();
 	currentRoom.hero.consumables[currentRoom.hero.activeInvIndex].quantity--;
 domConsumable.classList.remove('cons-phase-2');
 		}
-		
+		currentRoom.hero.freeze = false;
 	}
 }
 }
@@ -2546,7 +2546,7 @@ document.addEventListener('mousedown',function(){
 	}
 });
 document.addEventListener('mouseup',function(){
-	if(currentRoom.hero.attackDowned){
+	if(currentRoom.hero.attackDowned && currentRoom.hero.activeInvType == 'weapon'){
 	currentRoom.hero.attackDowned = false;
 	currentRoom.hero.freeze = false;
 	}
