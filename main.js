@@ -810,6 +810,9 @@ currentRoom.hero.freeze = false;
 }
 
 function rangedWeaponAttack(weapon) {
+	if(!currentRoom.hero.freeze){
+currentRoom.hero.freeze = true;
+}
    //console.log('ranged attack');
   if(currentRoom.hero.weapon.ammo && !currentRoom.hero.singleShotDelay /*&& currentRoom.hero.weapon.currentClipFill>0*/){
     //console.log('shot');
@@ -2543,6 +2546,7 @@ document.addEventListener('mousedown',function(){
 });
 document.addEventListener('mouseup',function(){
 	currentRoom.hero.attackDowned = false;
+	currentRoom.hero.freeze = false;
 });
 
 //DevTools starts
