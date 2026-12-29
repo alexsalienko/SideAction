@@ -2546,9 +2546,8 @@ document.addEventListener('mousedown',function(){
 	}
 });
 document.addEventListener('mouseup',function(){
-	if(currentRoom.hero.attackDowned && currentRoom.hero.activeInvType == 'weapon'){
+	if(currentRoom.hero.attackDowned && gameState.activeScreen == 'roomScreen'){
 	currentRoom.hero.attackDowned = false;
-	currentRoom.hero.freeze = false;
 	}
 });
 
