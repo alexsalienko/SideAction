@@ -2548,6 +2548,9 @@ document.addEventListener('mousedown',function(){
 document.addEventListener('mouseup',function(){
 	if(currentRoom.hero.attackDowned && gameState.activeScreen == 'roomScreen'){
 	currentRoom.hero.attackDowned = false;
+	if(currentRoom.hero.activeInvType=='weapon'){
+	currentRoom.hero.freeze = false;
+	}
 	}
 });
 
