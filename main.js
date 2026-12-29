@@ -1706,7 +1706,7 @@ if(document.getElementById('hero')!=null){
         domHero.setAttribute('direction',currentRoom.hero.direction);
   }
   //moves toRight
-   if(currentRoom.hero.walkRightPushed && !currentRoom.hero.crouchPushed && !currentRoom.hero.freeze && !currentRoom.hero.meleeRolls){
+   if(currentRoom.hero.walkRightPushed && !currentRoom.hero.crouchPushed && !currentRoom.hero.freeze ){
     currentRoom.frontEnemyRightEdge = 'empty';
       for(let b=0;b<currentRoom.enems.length;b++){
       let singleEn = currentRoom.enems[b];
@@ -1731,7 +1731,7 @@ if(document.getElementById('hero')!=null){
     domHero.style.left=currentRoom.hero.left+'px';
   }
   //moves toLeft
-  if(currentRoom.hero.walkLeftPushed && !currentRoom.hero.crouchPushed && !currentRoom.hero.freeze && !currentRoom.hero.meleeRolls){
+  if(currentRoom.hero.walkLeftPushed && !currentRoom.hero.crouchPushed && !currentRoom.hero.freeze){
     currentRoom.frontEnemyLeftEdge = 'empty';
       for(let b=0;b<currentRoom.enems.length;b++){
       let singleEn = currentRoom.enems[b];
