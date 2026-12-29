@@ -802,6 +802,8 @@ document.getElementById('consumable-in-hands').remove();
 		} else if(currentRoom.hero.consumables[currentRoom.hero.activeInvIndex].quantity>1){
 	currentRoom.hero.consumables[currentRoom.hero.activeInvIndex].quantity--;
 domConsumable.classList.remove('cons-phase-2');
+document.getElementById('consumable-in-hands').removeAttribute('preuse-timer',gameSettings.consPreUseTimer);
+document.getElementById('consumable-in-hands').removeAttribute('postuse-timer',gameSettings.consPostUseTimer);
 		}
 		currentRoom.hero.freeze = false;
 	}
