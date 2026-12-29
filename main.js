@@ -1179,9 +1179,10 @@ if(allFaded){
     }
   }
 }
+consumTimersChange();
 }
 
-consumTimersChange();
+
 	
 }// timers ends
 
