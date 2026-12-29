@@ -880,7 +880,7 @@ currentRoom.hero.freeze = true;
 
 function rollMelee(){
   if(currentRoom.hero.meleeRolls){
-  currentRoom.hero.meleeContinues=true;
+  
   if(!currentRoom.hero.meleeStage && !currentRoom.hero.meleeStageSpeed){
     currentRoom.hero.meleeStage = 1;
     currentRoom.hero.meleeStageSpeed = currentRoom.hero.weapon.speed/2;
