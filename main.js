@@ -757,11 +757,11 @@ function useConsumable() {
 if(!currentRoom.hero.freeze){
 currentRoom.hero.freeze = true;
 }
-	
+if(!document.getElementById('consumable-in-hands').hasAttribute('preuse-timer')){	
 document.getElementById('consumable-in-hands').setAttribute('preuse-timer',gameSettings.consPreUseTimer);
 document.getElementById('consumable-in-hands').setAttribute('postuse-timer',gameSettings.consPostUseTimer);
 document.getElementById('consumable-in-hands').classList.add('cons-phase-1');
-	
+}	
 }
 
 function consumTimersChange() {
