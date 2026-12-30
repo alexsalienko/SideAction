@@ -750,7 +750,7 @@ function heroAttacks() {
 		useConsumable();
    }
 
-} else if(currentRoom.hero && !currentRoom.hero.attackDowned && currentRoom.hero.weapon.type=='ranged') {
+} else if(currentRoom.hero.weapon && !currentRoom.hero.attackDowned && currentRoom.hero.weapon.type=='ranged') {
 currentRoom.hero.freeze = false;
    }
 }   
