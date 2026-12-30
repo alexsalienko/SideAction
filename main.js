@@ -738,19 +738,21 @@ function autoReCreateWave(){
 }
 
 function heroAttacks() {
-   if(gameState.activeScreen=='roomScreen'){
-   if(currentRoom.hero.attackDowned && currentRoom.hero.activeInvType=='weapon'){
+   if(currentRoom.hero.attackDowned){
+   if(currentRoom.hero.activeInvType=='weapon'){
      
      if(currentRoom.hero.weapon.type=='melee'){
        meeleWeaponAttack(currentRoom.hero.weapon);
      } else if (currentRoom.hero.weapon.type=='ranged') {
        rangedWeaponAttack(currentRoom.hero.weapon);
      }
-   } else if(currentRoom.hero.attackDowned && currentRoom.hero.activeInvType=='consumable') {
+   } else if(currentRoom.hero.activeInvType=='consumable') {
 		useConsumable();
    }
 
-}
+} else if(!currentRoom.hero.attackDowned && currentRoom.hero.weapon.type=='ranged') {
+currentRoom.hero.freeze = false;
+   }
 }   
 
 function useConsumable() {
