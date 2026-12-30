@@ -750,7 +750,7 @@ function heroAttacks() {
 		useConsumable();
    }
 
-} else if(!currentRoom.hero.attackDowned && currentRoom.hero.weapon.type=='ranged') {
+} else if(!currentRoom.hero.attackDowned && gameState.activeScreen=='roomScreen' && currentRoom.hero.weapon.type=='ranged') {
 currentRoom.hero.freeze = false;
    }
 }   
