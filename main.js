@@ -666,6 +666,18 @@ document.querySelector('body').classList.remove('room-is-active');
 	}
 }
 
+function addActiveScreen(screenName) {
+gameState.activeScreens.unshift(screenName);
+}
+
+function removeActiveScreen(screenName) {
+	for(let i=0;i<gameState.activeScreens.length;i++){
+		if(gameState.activeScreens[i]==screenName){
+
+		}
+	}
+}
+
 function createAndRenderWave(){
   let currentPoint = gameState.mapPoints[gameState.currentMapPointCol][gameState.currentMapPointRow];
   let pointEnemsSet = currentPoint.rules.enemsObjects;
