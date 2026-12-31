@@ -673,7 +673,7 @@ gameState.activeScreens.unshift(screenName);
 function removeActiveScreen(screenName) {
 	for(let i=0;i<gameState.activeScreens.length;i++){
 		if(gameState.activeScreens[i]==screenName){
-
+			gameState.activeScreens.splice(i,1);
 		}
 	}
 }
